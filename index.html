@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>무당의 용한 이야기 | 무료 오늘의 운세 · 띠별 운세 · 별자리 · 타로</title>
+    <meta name="description" content="생년월일만으로 보는 무료 오늘의 운세, 띠별 운세, 별자리 운세, 오늘의 타로. 다섯 만신 캐릭터가 따뜻하게 풀어드려요. (재미·참고용)">
+    <meta name="keywords" content="오늘의 운세,무료 운세,띠별 운세,별자리 운세,오늘의 타로,무료 타로,운세 사이트">
+    <meta name="theme-color" content="#09090d">
+    <meta name="robots" content="index, follow">
+    <!-- 공유 미리보기(카카오톡·SNS). 배포 후 og:url을 실제 주소로, og-image.jpg(1200x630)를 같은 폴더에 넣으세요 -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="무당의 용한 이야기">
+    <meta property="og:title" content="무당의 용한 이야기 - 무료 오늘의 운세">
+    <meta property="og:description" content="생년월일만 입력하면 오늘의 운세·띠별·별자리·타로를 무료로 볼 수 있어요.">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:image" content="./og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        :root {
+            --bg-base: #09090d;
+            --bg-card: #121218;
+            --bg-surface: #181822;
+            --bg-glass: rgba(18, 18, 26, 0.9);
+            --gold-champagne: #e6c687;
+            --gold-soft: #c8a768;
+            --gold-glow: rgba(230, 198, 135, 0.28);
+            --burgundy: #8a1828;
+            --burgundy-glow: rgba(138, 24, 40, 0.35);
+            --text-white: #f7f7fa;
+            --text-sub: #b2b2c2;
+            --text-muted: #80808f;
+            --border-line: rgba(230, 198, 135, 0.18);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --kakao-yellow: #fee500;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        button { font-family: inherit; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: #040406;
+            color: var(--text-white);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            letter-spacing: -0.3px;
+            word-break: keep-all;
+        }
+
+        .mobile-shell {
+            width: 100%;
+            max-width: 420px;
+            min-height: 100vh;
+            background-color: var(--bg-base);
+            position: relative;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(138, 24, 40, 0.18) 0%, transparent 55%),
+                radial-gradient(circle at 80% 90%, rgba(230, 198, 135, 0.06) 0%, transparent 45%);
+        }
+
+        /* ===== 공통 아바타 (사진이 없으면 한자 문양으로 표시) ===== */
+        .avatar {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% var(--cy, 45%), var(--c2) 0%, var(--c1) 62%, #050507 100%);
+            flex-shrink: 0;
+        }
+        .avatar::before, .avatar::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: var(--cy, 50%);
+            transform: translate(-50%, -50%);
+            aspect-ratio: 1;
+            border-radius: 50%;
+        }
+        .avatar::before { width: 80%; border: 1px solid rgba(230, 198, 135, 0.32); }
+        .avatar::after { width: 58%; border: 1px dashed rgba(230, 198, 135, 0.22); }
+        .avatar-glyph {
+            position: relative;
+            z-index: 1;
+            font-family: 'Nanum Myeongjo', 'Batang', serif;
+            font-weight: 900;
+            color: var(--gold-champagne);
+            text-shadow: 0 0 18px rgba(230, 198, 135, 0.55);
+        }
+        .avatar img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+            z-index: 2;
+        }
+        .avatar-sm { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold-champagne); }
+        .avatar-sm .avatar-glyph { font-size: 1.15rem; }
+        .avatar-md { width: 66px; height: 66px; border-radius: 15px; border: 1.5px solid var(--gold-champagne); box-shadow: 0 0 10px rgba(230, 198, 135, 0.2); }
+        .avatar-md .avatar-glyph { font-size: 1.9rem; }
+        .avatar-lg, .avatar-hero { width: 100%; height: 100%; --cy: 40%; align-items: flex-start; }
+        .avatar-lg .avatar-glyph { font-size: 8rem; margin-top: 18%; }
+        .avatar-hero .avatar-glyph { font-size: 8.5rem; margin-top: 20%; }
+
+        /* ===== 헤더 ===== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 9, 13, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 14px 20px 12px;
+            border-bottom: 1px solid var(--border-line);
+        }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .mystic-seal {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: linear-gradient(135deg, #24070c 0%, #110306 100%);
+            border: 1px solid var(--gold-champagne);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold-champagne); font-weight: 800;
+            box-shadow: 0 0 14px var(--gold-glow);
+        }
+        .mystic-main-title { font-size: 1.15rem; font-weight: 800; color: #fff; }
+        .gold-txt {
+            margin-left: 4px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--gold-champagne) 100%);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .icon-btn { background: none; border: none; color: #d8d8e2; cursor: pointer; display: flex; padding: 4px; }
+        .icon-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+        .category-scroll { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+        .category-scroll::-webkit-scrollbar { display: none; }
+        .chip-pill {
+            flex-shrink: 0; padding: 7px 15px;
+            background: #14141d; border: 1px solid var(--border-glass); border-radius: 999px;
+            color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .chip-pill.active {
+            background: linear-gradient(135deg, rgba(230, 198, 135, 0.22) 0%, rgba(138, 24, 40, 0.35) 100%);
+            color: var(--gold-champagne); border-color: var(--gold-champagne);
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        /* ===== 메인 슬라이더 ===== */
+        .slider-section { position: relative; margin: 14px 18px 26px; }
+        .hero-banner-wrap {
+            position: relative; border-radius: 26px; overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 24px var(--burgundy-glow);
+            border: 1px solid var(--border-line);
+            background: #000; aspect-ratio: 4 / 5; cursor: pointer;
+            touch-action: pan-y;
+        }
+        .hero-art { position: absolute; inset: 0; transition: opacity 0.25s ease; }
+        .hero-gradient {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(9,9,13,0) 0%, rgba(9,9,13,0.25) 40%, rgba(9,9,13,0.95) 82%, #09090d 100%);
+            z-index: 3;
+        }
+        .hero-page-badge {
+            position: absolute; top: 16px; right: 16px; z-index: 5;
+            background: rgba(18, 18, 26, 0.78); backdrop-filter: blur(10px);
+            padding: 5px 12px; border-radius: 999px;
+            font-size: 0.74rem; font-weight: 800; color: var(--gold-champagne);
+            border: 1px solid var(--border-line);
+        }
+        .hero-content { position: absolute; bottom: 22px; left: 22px; right: 22px; z-index: 5; }
+        .hero-subtag { color: var(--gold-champagne); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 4px; }
+        .hero-title { font-size: 1.9rem; font-weight: 900; line-height: 1.15; margin-bottom: 6px; text-shadow: 0 4px 16px rgba(0,0,0,0.9); }
+        .hero-subtitle { font-size: 0.92rem; color: #cfcfe0; margin-bottom: 16px; line-height: 1.4; }
+        .slider-arrow-btn {
+            position: absolute; top: 42%; transform: translateY(-50%);
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(18, 18, 26, 0.7); backdrop-filter: blur(8px);
+            border: 1px solid var(--border-line); color: var(--gold-champagne);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 20;
+        }
+        .slider-arrow-btn.prev { left: 10px; }
+        .slider-arrow-btn.next { right: 10px; }
+        .slider-arrow-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+        .slider-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+        .dot-indicator { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.18); transition: all 0.25s ease; cursor: pointer; border: none; }
+        .dot-indicator.active { width: 20px; border-radius: 999px; background: var(--gold-champagne); }
+
+        /* ===== 버튼 ===== */
+        .btn-primary {
+            width: 100%; padding: 15px;
+            background: linear-gradient(90deg, #991b2c 0%, #680e1a 100%);
+            border: 1px solid rgba(230, 198, 135, 0.4); border-radius: 14px;
+            color: #fff; font-size: 0.98rem; font-weight: 800; cursor: pointer;
+            box-shadow: 0 6px 20px var(--burgundy-glow);
+            transition: all 0.2s ease;
+        }
+        .btn-primary:disabled { background: #2a2a34; border-color: transparent; color: #6f6f82; box-shadow: none; cursor: not-allowed; }
+        .btn-ghost {
+            width: 100%; padding: 13px;
+            background: rgba(230, 198, 135, 0.06);
+            border: 1px solid var(--border-line); border-radius: 14px;
+            color: var(--gold-champagne); font-size: 0.9rem; font-weight: 700; cursor: pointer;
+        }
+        .btn-row { display: flex; gap: 8px; }
+        .btn-row > * { flex: 1; }
+
+        /* ===== 섹션 ===== */
+        .section-header { padding: 0 20px 10px; display: flex; justify-content: space-between; align-items: center; }
+        .section-header h3 { font-size: 1.1rem; font-weight: 800; }
+        .section-header span { font-size: 0.76rem; color: var(--gold-champagne); font-weight: 700; }
+        .section-note { padding: 0 20px 12px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+        .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 18px 28px; }
+        .quick-item {
+            position: relative; background: var(--bg-card);
+            border: 1px solid var(--border-glass); border-radius: 16px;
+            padding: 16px 6px 13px; text-align: center; cursor: pointer;
+            transition: all 0.2s ease; color: inherit;
+        }
+        .quick-item:hover { border-color: var(--gold-champagne); }
+        .quick-icon { font-size: 1.55rem; margin-bottom: 6px; display: block; }
+        .quick-label { font-size: 0.82rem; font-weight: 700; }
+        .quick-item.soon { opacity: 0.55; }
+        .soon-pill {
+            position: absolute; top: 6px; right: 6px;
+            font-size: 0.6rem; font-weight: 800; color: var(--gold-champagne);
+            background: rgba(230, 198, 135, 0.12); border-radius: 6px; padding: 2px 5px;
+        }
+
+        .shaman-grid-cards { display: flex; flex-direction: column; gap: 11px; padding: 0 18px 28px; }
+        .shaman-item-row {
+            display: flex; align-items: center; gap: 14px;
+            background: var(--bg-card); border: 1px solid var(--border-glass);
+            border-radius: 18px; padding: 13px 15px; cursor: pointer; transition: all 0.25s ease;
+        }
+        .shaman-item-row:hover { border-color: var(--gold-champagne); box-shadow: 0 0 16px var(--gold-glow); }
+        .shaman-meta { flex: 1; min-width: 0; }
+        .shaman-tag-chip {
+            display: inline-block; font-size: 0.68rem; font-weight: 800; color: var(--gold-champagne);
+            background: rgba(230, 198, 135, 0.12); border: 1px solid rgba(230, 198, 135, 0.3);
+            padding: 2px 7px; border-radius: 6px; margin-bottom: 4px;
+        }
+        .shaman-main-name { font-size: 1rem; font-weight: 800; margin-bottom: 3px; }
+        .shaman-subline { font-size: 0.77rem; color: var(--text-sub); line-height: 1.4; }
+        .chev { color: var(--gold-champagne); font-weight: 800; font-size: 1.15rem; }
+
+        /* ===== 푸터 ===== */
+        .site-footer { margin: 4px 18px 0; padding: 22px 4px 10px; border-top: 1px solid var(--border-glass); font-size: 0.74rem; color: var(--text-muted); line-height: 1.65; }
+        .site-footer strong { color: var(--text-sub); font-size: 0.82rem; display: block; margin-bottom: 6px; }
+        .footer-links { margin-top: 10px; display: flex; gap: 12px; }
+        .footer-links button { background: none; border: none; color: var(--text-sub); font-size: 0.76rem; text-decoration: underline; cursor: pointer; padding: 0; }
+
+        /* ===== 전체 화면 뷰 ===== */
+        .view {
+            display: none; position: fixed; top: 0; bottom: 0; left: 50%;
+            transform: translateX(-50%); width: 100%; max-width: 420px;
+            background-color: #08080c; z-index: 100;
+            overflow-y: auto; overflow-x: hidden;
+            box-shadow: 0 0 60px rgba(0,0,0,0.95);
+        }
+        .view.active { display: block; animation: fadeIn 0.25s ease-out; }
+        .view-topbar {
+            position: sticky; top: 0; z-index: 30;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 16px; background: linear-gradient(180deg, rgba(8,8,12,0.95) 0%, rgba(8,8,12,0) 100%);
+        }
+        .view-topbar.floating { position: absolute; left: 0; right: 0; background: none; }
+        .view-topbar-title { font-size: 0.92rem; font-weight: 800; color: var(--text-sub); }
+        .circle-nav-btn {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(18, 18, 26, 0.7); backdrop-filter: blur(10px);
+            border: 1px solid var(--border-line); color: var(--gold-champagne);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.2rem;
+        }
+        .circle-nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+        /* 만신 프로필 */
+        .profile-hero { position: relative; height: 380px; overflow: hidden; }
+        .profile-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 180px; background: linear-gradient(180deg, transparent 0%, rgba(8,8,12,0.85) 60%, #08080c 100%); z-index: 3; }
+        .profile-body { position: relative; margin-top: -50px; padding: 0 20px 40px; z-index: 5; }
+        .profile-name { font-size: 1.7rem; font-weight: 900; margin: 6px 0 8px; }
+        .profile-desc { font-size: 0.9rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 14px; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+        .tag { font-size: 0.76rem; color: var(--gold-champagne); background: rgba(230,198,135,0.08); border: 1px solid var(--border-line); padding: 5px 10px; border-radius: 999px; }
+        .mini-title { font-size: 0.86rem; font-weight: 800; color: var(--gold-champagne); margin-bottom: 10px; }
+        .worry-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+        .worry-item { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 14px; padding: 12px 14px; font-size: 0.86rem; color: #e5e5f0; }
+        .char-notice { font-size: 0.76rem; color: var(--text-muted); background: rgba(255,255,255,0.03); border-radius: 12px; padding: 11px 13px; line-height: 1.55; margin-bottom: 18px; }
+        .stack { display: flex; flex-direction: column; gap: 9px; }
+
+        /* 입력 화면 */
+        .input-body { padding: 8px 22px 30px; min-height: calc(100vh - 62px); display: flex; flex-direction: column; }
+        .progress-bar { height: 3px; background: rgba(255,255,255,0.08); border-radius: 3px; margin-bottom: 26px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--gold-champagne); transition: width 0.3s ease; }
+        .speaker { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 26px; }
+        .speech {
+            background: var(--bg-surface); border: 1px solid var(--border-line);
+            border-radius: 4px 18px 18px 18px; padding: 12px 15px;
+            font-size: 0.98rem; font-weight: 700; line-height: 1.5;
+        }
+        .speech small { display: block; font-size: 0.76rem; color: var(--text-muted); font-weight: 500; margin-top: 4px; }
+        .field-label { font-size: 0.8rem; color: var(--text-sub); font-weight: 700; margin-bottom: 7px; display: block; }
+        .text-input {
+            width: 100%; background: var(--bg-card); border: 1px solid var(--border-line);
+            border-radius: 14px; padding: 15px 16px; color: #fff; font-size: 1.05rem; outline: none;
+            font-family: inherit; margin-bottom: 6px;
+        }
+        .text-input:focus { border-color: var(--gold-champagne); box-shadow: 0 0 0 3px rgba(230,198,135,0.12); }
+        .field-error { font-size: 0.76rem; color: #ff8a8a; min-height: 18px; margin-bottom: 10px; }
+        .field-hint { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 18px; }
+        .seg { display: flex; background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 12px; padding: 4px; margin-bottom: 12px; }
+        .seg button { flex: 1; background: none; border: none; color: var(--text-muted); padding: 10px; border-radius: 9px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+        .seg button.active { background: rgba(230,198,135,0.14); color: var(--gold-champagne); }
+        .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-sub); margin-bottom: 12px; cursor: pointer; }
+        .check-row input { width: 17px; height: 17px; accent-color: #b8323f; }
+        .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+        .time-btn {
+            background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 12px;
+            padding: 10px 4px; color: #e5e5f0; cursor: pointer; font-size: 0.86rem; font-weight: 700;
+        }
+        .time-btn small { display: block; font-size: 0.66rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+        .time-btn.full { grid-column: 1 / -1; }
+        .time-btn.active { border-color: var(--gold-champagne); background: rgba(230,198,135,0.1); color: var(--gold-champagne); }
+        .privacy-note { font-size: 0.76rem; color: var(--text-muted); background: rgba(255,255,255,0.03); border-radius: 12px; padding: 11px 13px; line-height: 1.5; margin-bottom: 16px; }
+        .input-spacer { flex: 1; }
+
+        /* 로딩 */
+        .loading-overlay {
+            display: none; position: fixed; inset: 0; z-index: 700;
+            background: rgba(4,4,6,0.94); backdrop-filter: blur(10px);
+            flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+        }
+        .loading-overlay.active { display: flex; }
+        .loading-seal {
+            width: 84px; height: 84px; border-radius: 50%;
+            border: 2px solid rgba(230,198,135,0.25); border-top-color: var(--gold-champagne);
+            animation: spin 1s linear infinite;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .loading-text { color: var(--gold-champagne); font-weight: 700; font-size: 0.95rem; text-align: center; line-height: 1.6; }
+
+        /* 결과 화면 */
+        .result-head { padding: 2px 20px 16px; }
+        .result-date { font-size: 0.8rem; color: var(--gold-champagne); font-weight: 700; margin-bottom: 4px; }
+        .result-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; margin-bottom: 8px; }
+        .result-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .link-btn { background: none; border: none; color: var(--text-muted); font-size: 0.76rem; text-decoration: underline; cursor: pointer; }
+        .tabs {
+            position: sticky; top: 62px; z-index: 20;
+            display: flex; gap: 6px; padding: 8px 18px 12px;
+            background: #08080c; border-bottom: 1px solid var(--border-glass);
+        }
+        .tab-btn {
+            flex: 1; padding: 9px 4px; border-radius: 10px;
+            background: var(--bg-card); border: 1px solid var(--border-glass);
+            color: var(--text-muted); font-size: 0.82rem; font-weight: 800; cursor: pointer;
+        }
+        .tab-btn.active { color: var(--gold-champagne); border-color: var(--gold-champagne); background: rgba(230,198,135,0.1); }
+        .panel { padding: 18px 18px 6px; animation: fadeIn 0.25s ease-out; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
+        .score-card { display: flex; align-items: center; gap: 18px; }
+        .score-ring {
+            width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0;
+            background: conic-gradient(var(--gold-champagne) var(--deg), rgba(255,255,255,0.07) 0);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .score-ring > div {
+            width: 80px; height: 80px; border-radius: 50%; background: var(--bg-card);
+            display: flex; align-items: baseline; justify-content: center; padding-top: 22px;
+        }
+        .score-ring b { font-size: 1.9rem; font-weight: 900; }
+        .score-ring span { font-size: 0.8rem; color: var(--text-muted); margin-left: 2px; }
+        .grade { font-size: 1.05rem; font-weight: 900; color: var(--gold-champagne); margin-bottom: 6px; }
+        .body-text { font-size: 0.9rem; color: #e2e2ec; line-height: 1.65; }
+        .voice { display: flex; gap: 12px; align-items: flex-start; }
+        .voice-name { font-size: 0.78rem; color: var(--gold-champagne); font-weight: 800; margin-bottom: 4px; }
+        .voice-text { font-size: 0.9rem; line-height: 1.6; color: #f0f0f6; }
+        .panel-title { font-size: 0.95rem; font-weight: 800; margin: 6px 2px 10px; }
+        .cat-row { padding: 12px 0; border-bottom: 1px solid var(--border-glass); }
+        .cat-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .cat-row:first-child { padding-top: 0; }
+        .cat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+        .cat-name { font-size: 0.88rem; font-weight: 800; }
+        .cat-score { font-size: 0.82rem; color: var(--gold-champagne); font-weight: 800; }
+        .bar { height: 6px; background: rgba(255,255,255,0.07); border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+        .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--burgundy), var(--gold-champagne)); border-radius: 6px; }
+        .cat-msg { font-size: 0.82rem; color: var(--text-sub); line-height: 1.55; }
+        .lucky-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .lucky-item { background: var(--bg-surface); border-radius: 14px; padding: 12px; }
+        .lucky-item.wide { grid-column: 1 / -1; }
+        .lucky-label { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; }
+        .lucky-value { font-size: 0.95rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+        .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); }
+        .big-symbol { font-size: 3.2rem; text-align: center; margin-bottom: 6px; }
+        .big-name { text-align: center; font-size: 1.2rem; font-weight: 900; margin-bottom: 4px; }
+        .big-sub { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
+        .info-box { font-size: 0.8rem; color: var(--text-sub); background: rgba(230,198,135,0.06); border: 1px solid var(--border-line); border-radius: 12px; padding: 11px 13px; line-height: 1.55; margin-bottom: 14px; }
+
+        /* 타로 */
+        .tarot-row { display: flex; gap: 10px; justify-content: center; margin: 6px 0 16px; perspective: 900px; }
+        .tarot-card { width: 31%; aspect-ratio: 2 / 3.3; cursor: pointer; position: relative; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); border: none; background: none; padding: 0; color: var(--text-white); }
+        .tarot-card.flipped { transform: rotateY(180deg); }
+        .tarot-card.dim { opacity: 0.35; cursor: default; }
+        .tarot-face {
+            position: absolute; inset: 0; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 1.5px solid var(--gold-champagne);
+        }
+        .tarot-back {
+            background:
+                radial-gradient(circle at 50% 50%, rgba(230,198,135,0.18) 0 18%, transparent 19%),
+                repeating-linear-gradient(45deg, #1c0a10 0 8px, #140609 8px 16px);
+            color: var(--gold-champagne); font-size: 1.4rem;
+        }
+        .tarot-front { background: linear-gradient(180deg, #1d1420 0%, #100a12 100%); transform: rotateY(180deg); padding: 8px; }
+        .tarot-num { font-family: serif; font-size: 1.15rem; color: var(--gold-champagne); font-weight: 900; margin-bottom: 6px; }
+        .tarot-star { font-size: 1.4rem; color: var(--gold-champagne); margin-bottom: 6px; }
+        .tarot-name { font-size: 0.82rem; font-weight: 800; text-align: center; }
+        .tarot-en { font-size: 0.56rem; color: var(--text-muted); letter-spacing: 0.5px; margin-top: 3px; text-align: center; }
+
+        /* 상담 연결 카드 */
+        .cta-card {
+            margin: 6px 18px 14px; padding: 20px 18px; border-radius: 20px;
+            background: linear-gradient(135deg, rgba(138, 24, 40, 0.22) 0%, rgba(24, 24, 34, 0.9) 100%);
+            border: 1px solid var(--border-line);
+        }
+        .cta-top { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+        .cta-title { font-size: 1rem; font-weight: 800; margin-bottom: 3px; }
+        .cta-desc { font-size: 0.8rem; color: var(--text-sub); line-height: 1.5; }
+        .disclaimer { margin: 8px 20px 40px; font-size: 0.72rem; color: var(--text-muted); line-height: 1.6; text-align: center; }
+
+        /* ===== 사이드 메뉴 ===== */
+        .side-drawer-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px); z-index: 600; justify-content: flex-end;
+        }
+        .side-drawer-overlay.active { display: flex; }
+        .side-drawer {
+            width: 82%; max-width: 340px; height: 100%; background: #111117;
+            box-shadow: -8px 0 35px rgba(0,0,0,0.95); overflow-y: auto;
+            padding: 24px 20px 40px; border-left: 1px solid var(--border-line);
+            animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .drawer-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .drawer-brand { font-size: 1rem; font-weight: 800; color: var(--gold-champagne); }
+        .btn-drawer-close { background: none; border: none; color: #8c8c9e; font-size: 1.4rem; cursor: pointer; }
+        .drawer-note { font-size: 0.78rem; color: var(--text-sub); background: rgba(230,198,135,0.06); border: 1px solid var(--border-line); border-radius: 14px; padding: 12px 14px; line-height: 1.55; margin-bottom: 22px; }
+        .drawer-group { border-bottom: 1px solid var(--border-glass); padding-bottom: 14px; margin-bottom: 14px; }
+        .drawer-group-title { font-size: 0.8rem; color: var(--gold-champagne); font-weight: 800; margin-bottom: 10px; }
+        .drawer-link { display: flex; justify-content: space-between; align-items: center; width: 100%; background: none; border: none; color: #e5e5f0; font-size: 0.92rem; padding: 9px 0; cursor: pointer; text-align: left; }
+        .drawer-link.soon { color: var(--text-muted); }
+
+        /* ===== 바텀시트 / 모달 / 토스트 ===== */
+        .bottom-sheet-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px); z-index: 650; align-items: flex-end; justify-content: center;
+        }
+        .bottom-sheet-overlay.active { display: flex; }
+        .bottom-sheet-card {
+            width: 100%; max-width: 420px; background: #111118;
+            border: 1px solid var(--border-line); border-radius: 28px 28px 0 0;
+            padding: 22px 22px 34px; text-align: center;
+            animation: slideUpSheet 0.28s ease-out forwards;
+        }
+        .drag-pill-bar { width: 42px; height: 4px; background: rgba(230,198,135,0.3); border-radius: 999px; margin: 0 auto 18px; }
+        .sheet-avatar { display: flex; justify-content: center; margin-bottom: 14px; }
+        .sheet-avatar .avatar { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold-champagne); }
+        .sheet-avatar .avatar-glyph { font-size: 2.3rem; }
+        .sheet-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+        .sheet-desc { font-size: 0.84rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 20px; }
+        .btn-kakao { width: 100%; background: var(--kakao-yellow); color: #191919; border: none; border-radius: 14px; padding: 15px; font-size: 0.96rem; font-weight: 800; cursor: pointer; }
+        .btn-text { margin-top: 12px; background: none; border: none; color: #88889a; font-size: 0.82rem; cursor: pointer; }
+
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px); z-index: 660; justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-card {
+            width: 100%; max-width: 380px; max-height: 82vh; overflow-y: auto;
+            background: #101016; border: 1px solid var(--border-line); border-radius: 24px;
+            padding: 24px 20px; animation: fadeIn 0.25s ease-out;
+        }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border-glass); }
+        .modal-head h3 { font-size: 1.05rem; color: var(--gold-champagne); }
+        .modal-head button { background: none; border: none; color: #888; font-size: 1.2rem; cursor: pointer; }
+        .modal-body h4 { font-size: 0.88rem; margin: 14px 0 6px; }
+        .modal-body p, .modal-body li { font-size: 0.82rem; color: var(--text-sub); line-height: 1.65; }
+        .modal-body ul { padding-left: 18px; }
+
+        .toast {
+            position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%) translateY(20px);
+            background: rgba(30, 30, 40, 0.96); border: 1px solid var(--border-line);
+            color: #fff; font-size: 0.86rem; padding: 11px 18px; border-radius: 999px;
+            z-index: 900; opacity: 0; pointer-events: none; transition: all 0.25s ease; white-space: nowrap;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* ===== 하단 내비게이션 ===== */
+        .bottom-nav-bar {
+            position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 32px); max-width: 388px;
+            background: var(--bg-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-line); border-radius: 26px;
+            padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;
+            z-index: 90; box-shadow: 0 10px 35px rgba(0,0,0,0.85);
+        }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 0.68rem; cursor: pointer; font-weight: 600; background: none; border: none; min-width: 52px; }
+        .nav-item.active { color: var(--gold-champagne); }
+        .nav-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .nav-item.accent { color: var(--gold-champagne); font-weight: 800; }
+
+        /* ===== 헤더 부가 요소 ===== */
+        .talisman-badge {
+            font-size: 0.62rem; font-weight: 700; color: var(--gold-champagne);
+            background: rgba(230, 198, 135, 0.1); border: 1px solid rgba(230, 198, 135, 0.35);
+            padding: 3px 8px; border-radius: 999px; letter-spacing: 0.8px; white-space: nowrap;
+        }
+        .header-actions { display: flex; align-items: center; gap: 6px; }
+        @media (max-width: 400px) { .talisman-badge { display: none; } }
+
+        /* ===== 이야기 노트 배너 ===== */
+        .sub-promo-card {
+            margin: 0 18px 26px; padding: 16px 18px; border-radius: 18px;
+            background: linear-gradient(135deg, rgba(138, 24, 40, 0.16) 0%, rgba(24, 24, 34, 0.85) 100%);
+            border: 1px solid var(--border-line);
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); transition: transform 0.2s;
+            width: calc(100% - 36px); text-align: left; color: inherit;
+        }
+        .sub-promo-card:hover { transform: translateY(-2px); }
+        .sub-promo-text h4 { font-size: 0.92rem; color: #fff; margin-bottom: 3px; font-weight: 700; }
+        .sub-promo-text p { font-size: 0.78rem; color: var(--gold-champagne); }
+        .sub-promo-go { color: var(--gold-champagne); font-weight: 800; font-size: 0.86rem; flex-shrink: 0; }
+
+        /* ===== 질문하기 화면 ===== */
+        .question-hero { position: relative; height: 400px; overflow: hidden; }
+        .question-body { position: relative; margin-top: -40px; padding: 0 20px 40px; z-index: 5; }
+        .shaman-quote-h2 { font-size: 1.5rem; font-weight: 900; line-height: 1.35; letter-spacing: -0.6px; margin-bottom: 22px; text-shadow: 0 2px 12px rgba(0,0,0,0.8); }
+        .suggest-label { font-size: 0.82rem; color: var(--gold-champagne); margin-bottom: 12px; font-weight: 700; }
+        .suggest-chips { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+        .chip-question {
+            padding: 12px 16px; text-align: left;
+            background: rgba(22, 22, 32, 0.75); border: 1px solid var(--border-line); border-radius: 16px;
+            color: #e5e5f0; font-size: 0.86rem; cursor: pointer; transition: all 0.2s;
+        }
+        .chip-question:hover { border-color: var(--gold-champagne); color: var(--gold-champagne); background: rgba(230, 198, 135, 0.1); }
+        .chat-input-pill {
+            background: rgba(24, 24, 34, 0.9); border: 1px solid var(--border-line); border-radius: 22px;
+            padding: 14px 18px; display: flex; flex-direction: column; gap: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6); margin-bottom: 16px;
+        }
+        .chat-input-pill:focus-within { border-color: var(--gold-champagne); }
+        .chat-input-pill textarea {
+            background: transparent; border: none; color: #fff; font-size: 0.95rem; outline: none;
+            width: 100%; resize: none; font-family: inherit; line-height: 1.5;
+        }
+        .chat-input-pill textarea::placeholder { color: #6f6f82; }
+        .chat-bottom-action-row { display: flex; justify-content: space-between; align-items: center; }
+        .pill-tag-saju { font-size: 0.74rem; color: var(--text-muted); }
+        .btn-send-round {
+            width: 34px; height: 34px; border-radius: 50%; background: #4a4a58; border: none; color: #fff;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-send-round.active { background: linear-gradient(135deg, var(--burgundy) 0%, var(--gold-soft) 100%); box-shadow: 0 0 12px var(--gold-glow); }
+        .btn-send-round svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+        .sheet-quote { font-size: 0.84rem; color: #e5e5f0; background: var(--bg-surface); border: 1px solid var(--border-line); border-radius: 14px; padding: 11px 14px; margin: -6px 0 18px; line-height: 1.5; text-align: left; }
+        .sheet-quote small { display: block; color: var(--gold-champagne); font-size: 0.72rem; font-weight: 800; margin-bottom: 3px; }
+        .stack-sheet { display: flex; flex-direction: column; gap: 9px; }
+
+        /* ===== 사이드 메뉴 아코디언 ===== */
+        .menu-group-header {
+            display: flex; justify-content: space-between; align-items: center; width: 100%;
+            background: none; border: none; font-size: 0.92rem; font-weight: 700; color: #e5e5f0;
+            cursor: pointer; padding: 9px 0; text-align: left;
+        }
+        .menu-group-header .dot-bullet { color: var(--gold-champagne); margin-right: 6px; }
+        .menu-group-header .arrow-indicator { color: var(--text-muted); transition: transform 0.2s; }
+        .menu-group-header.open .arrow-indicator { transform: rotate(90deg); }
+        .menu-sub-items { display: none; flex-direction: column; gap: 2px; margin: 2px 0 8px; padding-left: 12px; border-left: 1.5px solid rgba(230, 198, 135, 0.2); }
+        .menu-sub-items.open { display: flex; }
+        .menu-sub-link { background: none; border: none; text-align: left; font-size: 0.84rem; color: #a5a5b8; cursor: pointer; padding: 6px 0; }
+        .menu-sub-link:hover { color: var(--gold-champagne); }
+
+        /* ===== 웰컴 팝업 ===== */
+        .welcome-popup-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86);
+            backdrop-filter: blur(14px); z-index: 680; justify-content: center; align-items: center; padding: 18px;
+        }
+        .welcome-popup-overlay.active { display: flex; }
+        .welcome-popup-card {
+            width: 100%; max-width: 380px; position: relative; text-align: center;
+            background: linear-gradient(180deg, #1c0e12 0%, #0e0e14 100%);
+            border: 1px solid var(--border-line); border-radius: 28px; padding: 30px 22px 22px;
+            box-shadow: 0 0 50px rgba(138, 24, 40, 0.4), 0 0 20px rgba(0, 0, 0, 0.9);
+            animation: zoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .btn-popup-close-x {
+            position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08); border: none; color: #fff; font-size: 1.05rem; cursor: pointer;
+        }
+        .popup-seal { margin: 0 auto 14px; width: 54px; height: 54px; font-size: 1.5rem; border-radius: 16px; }
+        .popup-header-title { font-size: 1.4rem; font-weight: 900; line-height: 1.35; margin-bottom: 8px; }
+        .popup-header-title .hl { color: var(--gold-champagne); text-shadow: 0 0 14px var(--gold-glow); }
+        .popup-header-desc { font-size: 0.82rem; color: #b0b0c2; line-height: 1.5; margin-bottom: 18px; }
+        .popup-features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 20px; }
+        .popup-features div { background: rgba(255,255,255,0.04); border: 1px solid var(--border-glass); border-radius: 12px; padding: 10px 2px; font-size: 0.7rem; color: var(--text-sub); font-weight: 700; }
+        .popup-features b { display: block; font-size: 1.3rem; margin-bottom: 3px; }
+        .popup-bottom-footer { margin-top: 12px; background: none; border: none; color: #7a7a8a; font-size: 0.78rem; cursor: pointer; }
+
+        /* ===== 이야기 노트 목록 ===== */
+        .story-item { background: #171722; border: 1px solid var(--border-glass); border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; cursor: pointer; text-align: left; width: 100%; color: inherit; display: block; }
+        .story-item:hover { border-color: var(--gold-champagne); }
+        .story-tag { font-size: 0.72rem; color: var(--gold-champagne); font-weight: 800; margin-bottom: 4px; }
+        .story-title { font-size: 0.92rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+        .story-desc { font-size: 0.79rem; color: #b0b0c2; line-height: 1.5; }
+
+        @keyframes zoomIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUpSheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<!-- ============ 홈 ============ -->
+<div class="mobile-shell">
+    <header class="app-header">
+        <div class="header-top">
+            <div class="brand" onclick="goHome()">
+                <div class="mystic-seal">神</div>
+                <div class="mystic-main-title">무당의<span class="gold-txt">용한 이야기</span></div>
+                <span class="talisman-badge">靈驗 · 秘錄</span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" aria-label="이야기 노트" onclick="openStories()">
+                    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </button>
+                <button class="icon-btn" aria-label="전체 메뉴" onclick="openDrawer()">
+                    <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="category-scroll" id="categoryScroll"></div>
+    </header>
+
+    <section class="slider-section">
+        <button class="slider-arrow-btn prev" aria-label="이전" onclick="slideBy(-1, event)">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="hero-banner-wrap" id="heroBanner" onclick="openProfile(currentSlide())">
+            <div class="hero-art" id="heroArt"></div>
+            <div class="hero-gradient"></div>
+            <div class="hero-page-badge" id="heroBadge"></div>
+            <div class="hero-content">
+                <div class="hero-subtag" id="heroSubtag"></div>
+                <h2 class="hero-title" id="heroTitle"></h2>
+                <p class="hero-subtitle" id="heroSubtitle"></p>
+                <button class="btn-primary" id="heroBtn" onclick="event.stopPropagation(); startFortune(currentSlide(), 'today')"></button>
+            </div>
+        </div>
+        <button class="slider-arrow-btn next" aria-label="다음" onclick="slideBy(1, event)">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <button class="sub-promo-card" onclick="openStories()">
+        <div class="sub-promo-text">
+            <h4>다섯 만신의 이야기 노트 📖</h4>
+            <p>만신들은 어떤 사연으로 신당에 앉게 되었을까?</p>
+        </div>
+        <span class="sub-promo-go">보기 ›</span>
+    </button>
+
+    <div class="section-header"><h3>무료 운세</h3><span>매일 새로 바뀌어요</span></div>
+    <div class="quick-grid" id="quickGrid"></div>
+
+    <div class="section-header" id="shamanSection"><h3>다섯 만신의 이야기</h3><span>캐릭터 안내</span></div>
+    <p class="section-note">만신들은 운세를 풀어주는 이야기 속 캐릭터예요. 검증된 선생님과의 1:1 상담은 준비 중이에요.</p>
+    <div class="shaman-grid-cards" id="shamanList"></div>
+
+    <footer class="site-footer">
+        <strong>무당의 용한 이야기</strong>
+        본 서비스의 운세는 재미와 참고를 위한 콘텐츠이며, 의료·법률·투자 등 중요한 판단을 대신하지 않습니다.<br>
+        <!-- TODO: 사업자등록·통신판매업 신고 후 아래 한 줄을 실제 정보로 바꾸세요
+             예) 상호 OOO | 대표 OOO | 사업자등록번호 000-00-00000 | 통신판매업 신고 0000-서울OO-0000 | 주소 | 고객센터 -->
+        사업자 정보는 정식 오픈 시 표기됩니다. (베타 서비스)
+        <div class="footer-links">
+            <button onclick="openPolicy('terms')">이용 안내</button>
+            <button onclick="openPolicy('privacy')">개인정보 안내</button>
+        </div>
+        <div style="margin-top:10px;">© 2026 무당의 용한 이야기</div>
+    </footer>
+
+    <nav class="bottom-nav-bar">
+        <button class="nav-item active" onclick="goHome()">
+            <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>홈</span>
+        </button>
+        <button class="nav-item" onclick="startFortune(state.shaman, 'today')">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>오늘운세</span>
+        </button>
+        <button class="nav-item accent" onclick="openQuestion(state.shaman)">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>질문하기</span>
+        </button>
+        <button class="nav-item" onclick="startFortune(state.shaman, 'tarot')">
+            <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8l1.5 3 3 .5-2.2 2 .6 3-2.9-1.5L9.1 16.5l.6-3-2.2-2 3-.5z"/></svg><span>타로</span>
+        </button>
+        <button class="nav-item" onclick="openDrawer()">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg><span>전체메뉴</span>
+        </button>
+    </nav>
+</div>
+
+<!-- ============ 만신 프로필 ============ -->
+<div class="view" id="profileView">
+    <div class="view-topbar floating">
+        <button class="circle-nav-btn" aria-label="뒤로" onclick="history.back()">‹</button>
+    </div>
+    <div class="profile-hero" id="profileHero"></div>
+    <div class="profile-body" id="profileBody"></div>
+</div>
+
+<!-- ============ 질문하기 ============ -->
+<div class="view" id="questionView">
+    <div class="view-topbar floating">
+        <button class="circle-nav-btn" aria-label="뒤로" onclick="history.back()">‹</button>
+    </div>
+    <div class="question-hero" id="questionHero"></div>
+    <div class="question-body">
+        <span class="shaman-tag-chip" id="questionRole"></span>
+        <h2 class="shaman-quote-h2" id="questionQuote"></h2>
+        <div class="suggest-label">⚡ 이런 걸 물어볼 수 있어요</div>
+        <div class="suggest-chips" id="questionChips"></div>
+        <div class="chat-input-pill">
+            <textarea id="questionInput" rows="2" maxlength="200" placeholder="고민을 자유롭게 적어 보세요" oninput="onQuestionInput()" onkeydown="if(event.key==='Enter' && !event.shiftKey && !event.isComposing){event.preventDefault(); submitQuestion();}"></textarea>
+            <div class="chat-bottom-action-row">
+                <span class="pill-tag-saju">☷ 질문은 이 기기 밖으로 보내지 않아요</span>
+                <button class="btn-send-round" id="btnSendQuestion" aria-label="질문 보내기" onclick="submitQuestion()">
+                    <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                </button>
+            </div>
+        </div>
+        <button class="btn-ghost" id="questionFortuneBtn"></button>
+    </div>
+</div>
+
+<!-- ============ 정보 입력 ============ -->
+<div class="view" id="inputView">
+    <div class="view-topbar">
+        <button class="circle-nav-btn" aria-label="뒤로" onclick="inputBack()">‹</button>
+        <div class="view-topbar-title" id="inputStepLabel">1 / 2</div>
+        <div style="width:38px;"></div>
+    </div>
+    <div class="input-body">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:50%"></div></div>
+
+        <!-- 1단계: 생년월일 -->
+        <div id="step1">
+            <div class="speaker">
+                <div id="speakerAvatar1"></div>
+                <div class="speech"><span id="speech1"></span><small>같은 정보를 넣으면 오늘 하루 같은 결과가 나와요.</small></div>
+            </div>
+
+            <label class="field-label" for="nickInput">부를 이름 (선택)</label>
+            <input class="text-input" id="nickInput" maxlength="10" placeholder="예) 달빛" autocomplete="off">
+            <div class="field-hint">실명이 아니어도 괜찮아요. 결과 화면에서만 쓰여요.</div>
+
+            <label class="field-label" for="birthInput">생년월일</label>
+            <input class="text-input" id="birthInput" inputmode="numeric" maxlength="10" placeholder="예) 1995.05.15" autocomplete="off" oninput="onBirthInput(this)">
+            <div class="field-error" id="birthError"></div>
+
+            <div class="seg" id="calSeg">
+                <button class="active" data-cal="solar" onclick="setCalendar('solar')">양력</button>
+                <button data-cal="lunar" onclick="setCalendar('lunar')">음력</button>
+            </div>
+            <label class="check-row" id="leapRow" style="display:none;"><input type="checkbox" id="leapCheck"> 윤달이에요</label>
+        </div>
+
+        <!-- 2단계: 태어난 시간 -->
+        <div id="step2" style="display:none;">
+            <div class="speaker">
+                <div id="speakerAvatar2"></div>
+                <div class="speech">태어난 시간도 알고 있나?<small>몰라도 괜찮아요. '모름'으로 두고 넘어가세요.</small></div>
+            </div>
+            <div class="time-grid" id="timeGrid"></div>
+            <label class="check-row"><input type="checkbox" id="rememberCheck"> 이 기기에 내 정보 기억하기</label>
+            <div class="privacy-note">🔒 입력한 정보는 서버로 보내지 않고 이 기기 안에서만 계산해요. '기억하기'를 켜면 이 브라우저에만 저장되고, 전체메뉴 › 개인정보 안내에서 언제든 지울 수 있어요.</div>
+        </div>
+
+        <div class="input-spacer"></div>
+        <button class="btn-primary" id="inputNextBtn" onclick="inputNext()" disabled>다음</button>
+    </div>
+</div>
+
+<!-- ============ 결과 ============ -->
+<div class="view" id="resultView">
+    <div class="view-topbar">
+        <button class="circle-nav-btn" aria-label="홈으로" onclick="goHome()">‹</button>
+        <div class="view-topbar-title">무료 운세</div>
+        <button class="circle-nav-btn" aria-label="공유하기" onclick="shareSite()">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+        </button>
+    </div>
+    <div class="result-head" id="resultHead"></div>
+    <div class="tabs" id="resultTabs">
+        <button class="tab-btn" data-tab="today" onclick="setTab('today')">오늘운세</button>
+        <button class="tab-btn" data-tab="tti" onclick="setTab('tti')">띠별</button>
+        <button class="tab-btn" data-tab="star" onclick="setTab('star')">별자리</button>
+        <button class="tab-btn" data-tab="tarot" onclick="setTab('tarot')">타로</button>
+    </div>
+    <div id="resultPanel"></div>
+    <div class="cta-card" id="ctaCard"></div>
+    <p class="disclaimer">본 운세는 재미와 참고를 위한 콘텐츠예요.<br>건강·법률·투자 등 중요한 결정은 꼭 전문가와 상의하세요.</p>
+</div>
+
+<!-- ============ 로딩 ============ -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-seal"><span style="color:var(--gold-champagne);font-size:1.6rem;font-weight:900;">神</span></div>
+    <div class="loading-text" id="loadingText"></div>
+</div>
+
+<!-- ============ 사이드 메뉴 ============ -->
+<div class="side-drawer-overlay" id="drawerOverlay" onclick="if(event.target===this) closeDrawer()">
+    <aside class="side-drawer">
+        <div class="drawer-top-bar">
+            <div class="drawer-brand">무당의 용한 이야기</div>
+            <button class="btn-drawer-close" aria-label="닫기" onclick="closeDrawer()">✕</button>
+        </div>
+        <div class="drawer-note">회원가입 없이 무료로 볼 수 있어요.<br>생년월일은 이 기기 안에서만 계산돼요.</div>
+
+        <div class="drawer-group">
+            <div class="drawer-group-title">무료 운세</div>
+            <button class="drawer-link" onclick="closeDrawer(); startFortune(state.shaman,'today')">☀️ 오늘의 운세 <span>›</span></button>
+            <button class="drawer-link" onclick="closeDrawer(); startFortune(state.shaman,'tti')">🐉 띠별 운세 <span>›</span></button>
+            <button class="drawer-link" onclick="closeDrawer(); startFortune(state.shaman,'star')">✨ 별자리 운세 <span>›</span></button>
+            <button class="drawer-link" onclick="closeDrawer(); startFortune(state.shaman,'tarot')">🃏 오늘의 타로 <span>›</span></button>
+        </div>
+        <div class="drawer-group">
+            <div class="drawer-group-title">만신에게 질문하기</div>
+            <button class="drawer-link" onclick="closeDrawer(); openQuestion(state.shaman)">💬 고민 적어 보기 <span>›</span></button>
+            <button class="drawer-link" onclick="openStories()">📖 만신 이야기 노트 <span>›</span></button>
+        </div>
+        <div class="drawer-group">
+            <div class="drawer-group-title">심층 풀이 <span class="soon-pill" style="position:static;margin-left:4px;">준비 중</span></div>
+            <div id="drawerMenu"></div>
+            <button class="drawer-link soon" onclick="closeDrawer(); openConsult()">1:1 선생님 상담 <span class="soon-pill" style="position:static;">준비 중</span></button>
+        </div>
+        <div class="drawer-group" style="border-bottom:none;">
+            <div class="drawer-group-title">안내</div>
+            <button class="drawer-link" onclick="openPolicy('terms')">이용 안내 <span>›</span></button>
+            <button class="drawer-link" onclick="openPolicy('privacy')">개인정보 안내 <span>›</span></button>
+        </div>
+    </aside>
+</div>
+
+<!-- ============ 상담 안내 바텀시트 ============ -->
+<div class="bottom-sheet-overlay" id="consultSheet" onclick="if(event.target===this) closeConsult()">
+    <div class="bottom-sheet-card">
+        <div class="drag-pill-bar"></div>
+        <div class="sheet-avatar" id="consultAvatar"></div>
+        <div class="sheet-title">1:1 상담은 오픈 준비 중이에요</div>
+        <p class="sheet-desc">경력과 이력을 확인한 선생님들과의<br>전화·채팅 상담을 준비하고 있어요.<br>오픈 소식을 가장 먼저 알려드릴게요.</p>
+        <div id="consultQuestion"></div>
+        <div class="stack-sheet" id="consultAction"></div>
+        <button class="btn-text" onclick="closeConsult()">닫기</button>
+    </div>
+</div>
+
+<!-- ============ 안내 모달 ============ -->
+<div class="modal-overlay" id="policyModal" onclick="if(event.target===this) closePolicy()">
+    <div class="modal-card">
+        <div class="modal-head"><h3 id="policyTitle"></h3><button aria-label="닫기" onclick="closePolicy()">✕</button></div>
+        <div class="modal-body" id="policyBody"></div>
+    </div>
+</div>
+
+<!-- ============ 이야기 노트 모달 ============ -->
+<div class="modal-overlay" id="storyModal" onclick="if(event.target===this) closeStories()">
+    <div class="modal-card">
+        <div class="modal-head"><h3>📖 다섯 만신의 이야기 노트</h3><button aria-label="닫기" onclick="closeStories()">✕</button></div>
+        <div id="storyList"></div>
+        <p class="section-note" style="padding:4px 2px 0;">이야기 속 만신과 사연은 모두 창작된 캐릭터 설정이에요.</p>
+    </div>
+</div>
+
+<!-- ============ 첫 방문 환영 팝업 ============ -->
+<div class="welcome-popup-overlay" id="welcomePopup" onclick="if(event.target===this) closeWelcome()">
+    <div class="welcome-popup-card">
+        <button class="btn-popup-close-x" aria-label="닫기" onclick="closeWelcome()">✕</button>
+        <div class="mystic-seal popup-seal">神</div>
+        <h2 class="popup-header-title">어서 오게,<br><span class="hl">오늘의 운을 펼쳐 보지</span></h2>
+        <p class="popup-header-desc">회원가입 없이 생년월일만 넣으면<br>네 가지 운세를 무료로 볼 수 있어요.</p>
+        <div class="popup-features">
+            <div><b>☀️</b>오늘운세</div>
+            <div><b>🐉</b>띠별</div>
+            <div><b>✨</b>별자리</div>
+            <div><b>🃏</b>타로</div>
+        </div>
+        <button class="btn-primary" onclick="closeWelcome(); startFortune(state.shaman, 'today')">무료 오늘의 운세 보기</button>
+        <button class="popup-bottom-footer" onclick="dismissWelcome24h()">24시간 동안 보지 않기</button>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<noscript><p style="padding:20px;color:#fff;">이 사이트는 자바스크립트가 필요해요. 브라우저 설정에서 켜 주세요.</p></noscript>
+
+<script>
+/* =========================================================
+   1. 설정 — 여기만 바꾸면 되는 값들
+   ========================================================= */
+const CONFIG = {
+    siteName: '무당의 용한 이야기',
+    // 카카오톡 채널을 만들면 주소를 넣으세요. 예) 'https://pf.kakao.com/_xxxxxx'
+    // 비워두면 "준비 중" 안내만 보여줘요.
+    kakaoChannelUrl: '',
+    storageKey: 'yonghan_profile_v1'
+};
+
+/* =========================================================
+   2. 만신 캐릭터 데이터
+   img: 같은 폴더에 사진 파일이 있으면 사용, 없으면 한자 문양으로 자동 대체
+   ========================================================= */
+const SHAMANS = [
+    {
+        id: 'seolryeong', name: '설령아씨', hanja: '靈', c1: '#3a0a14', c2: '#a3324a',
+        category: '궁합', role: '궁합·인연 담당',
+        subtag: 'FATE & SOUL MATCHING', title: '궁합·인연 이야기', subtitle: '우린 정말 운명 같은 인연일까?',
+        tags: ['인연', '궁합', '연애 흐름'],
+        desc: '맑고 서늘한 눈으로 두 사람 사이의 붉은 실을 읽어내는 신녀 캐릭터.',
+        worries: ['이 사람과 나, 잘 맞을까?', '새로운 인연은 언제쯤 올까?', '우리 관계를 어떻게 이어가면 좋을까?'],
+        img: './설령아씨.png',
+        voices: ['붉은 실은 쉽게 끊어지지 않는 법이지. 오늘은 마음을 조금만 더 열어 보게.', '인연은 서두른다고 오지 않아. 웃는 얼굴로 기다리면 먼저 찾아오지.', '그대 곁의 기운이 맑구나. 소중한 사람에게 안부 한 줄 남겨 보게.']
+    },
+    {
+        id: 'mansanwol', name: '만산월', hanja: '月', c1: '#0d1430', c2: '#4b4f9e',
+        category: '재회', role: '재회·속마음 담당',
+        subtag: 'MOONLIGHT REUNION', title: '재회 이야기', subtitle: '우리, 다시 만날 수 있을까?',
+        tags: ['재회', '속마음', '관계 회복'],
+        desc: '이별의 이유와 돌아선 마음의 방향을 차분히 짚어주는 달빛 무녀 캐릭터.',
+        worries: ['그 사람도 내 생각을 할까?', '다시 연락해도 괜찮을까?', '이 마음을 어떻게 정리하면 좋을까?'],
+        img: './만산월.jpg', imgPos: '62% 22%',
+        voices: ['기운 달도 다시 차오르는 법. 오늘은 조급함을 내려놓게.', '마음이 향하는 쪽을 가만히 들여다보게. 답은 이미 그대 안에 있어.', '끝난 줄 알았던 이야기에도 새 장이 열릴 수 있지.']
+    },
+    {
+        id: 'hanseong', name: '한성도령', hanja: '道', c1: '#0c2219', c2: '#3f7d5c',
+        category: '이직·사업', role: '커리어·재물 담당',
+        subtag: 'CAREER & FORTUNE', title: '이직·사업 이야기', subtitle: '올해 내 길이 열리는 타이밍은?',
+        tags: ['이직', '사업', '재물 흐름'],
+        desc: '오방기를 들고 막힌 길의 방향을 짚어주는 냉철한 도령 캐릭터.',
+        worries: ['지금 이직해도 괜찮을까?', '내 일, 어떤 방향이 맞을까?', '돈 흐름은 언제 좋아질까?'],
+        img: '',
+        voices: ['길은 막힌 게 아니라 잠시 돌아가는 중일세.', '오늘은 계산보다 실행이 먼저야. 작게라도 움직이게.', '그대 손에 쥔 패가 생각보다 좋아. 자신을 믿게.']
+    },
+    {
+        id: 'jupan', name: '주판만신', hanja: '符', c1: '#2a1a06', c2: '#9a7330',
+        category: '개운', role: '개운·마음 정리 담당',
+        subtag: 'CLEAR THE ENERGY', title: '개운·마음 정리', subtitle: '요즘 왜 이렇게 마음이 무거울까?',
+        tags: ['삼재', '개운', '마음 정리'],
+        desc: '주판알을 튕기며 운의 흐름을 셈하고, 무거운 기운을 덜어내는 생활 속 방법을 일러주는 만신 캐릭터.',
+        worries: ['올해 조심하면 좋을 시기는?', '운을 좋게 하는 생활 습관은?', '답답한 마음, 어떻게 풀면 좋을까?'],
+        img: './주판만신.jpg',
+        voices: ['무거운 마음은 오늘 여기 내려놓고 가게.', '근심은 셈해 보면 생각보다 작다네. 하나씩 덜어내 보게.', '맑은 물 한 잔, 깊은 숨 한 번. 그게 오늘의 개운법이야.']
+    },
+    {
+        id: 'jisua', name: '안선생', hanja: '花', c1: '#33081f', c2: '#c0507f',
+        category: '연애', role: '연애·매력 담당',
+        subtag: 'SECRET CHARM', title: '도화·연애 이야기', subtitle: '나를 향한 그 사람의 진짜 마음은?',
+        tags: ['도화', '매력', '썸'],
+        desc: '꽃처럼 다정한 말로 마음을 어루만지고 설레는 인연을 일러주는 신당 캐릭터.',
+        worries: ['썸 타는 그 사람, 내 마음을 알까?', '내 매력은 무엇일까?', '연애운이 트이는 시기는 언제일까?'],
+        img: './안선생.png', imgPos: '50% 30%',
+        voices: ['그대의 매력이 오늘따라 환하게 피어나네.', '꽃은 억지로 피우지 않아도 때가 되면 핀단다.', '오늘은 나를 예쁘게 가꾸는 데 시간을 써 보렴.']
+    }
+];
+
+/* =========================================================
+   3. 운세 문구 데이터 (따뜻하고 희망적인 톤)
+   ========================================================= */
+const GRADES = [
+    { min: 90, label: '대길(大吉)', msgs: [
+        '오래 기다리던 소식이 문을 두드리는 날이에요. 망설이던 일이 있다면 오늘 한 걸음 내디뎌 보세요.',
+        '주변의 좋은 기운이 당신 쪽으로 모여드는 하루예요. 먼저 건넨 말 한마디가 좋은 인연으로 돌아와요.',
+        '막혀 있던 길이 시원하게 트이는 기운이 보여요. 작은 결심도 크게 자라날 수 있는 날이에요.',
+        '웃는 얼굴에 복이 따라오는 날이에요. 오늘 만나는 사람에게 평소보다 조금 더 다정해져 보세요.' ] },
+    { min: 80, label: '길(吉)', msgs: [
+        '차근차근 쌓아온 노력이 빛을 보기 시작해요. 서두르지 않아도 흐름은 당신 편이에요.',
+        '생각지 못한 곳에서 도움의 손길이 닿는 날이에요. 고마운 마음을 표현하면 운이 더 커져요.',
+        '마음먹은 일을 시작하기 좋은 날이에요. 계획을 작게 나누면 술술 풀려 나가요.',
+        '오늘의 선택은 직감을 믿어도 좋아요. 평소의 감각이 유난히 또렷한 날이에요.' ] },
+    { min: 70, label: '순조(順調)', msgs: [
+        '큰 굴곡 없이 잔잔하게 흘러가는 하루예요. 익숙한 일을 꼼꼼히 마무리하면 마음이 든든해져요.',
+        '속도보다 방향이 중요한 날이에요. 잠깐 멈춰 우선순위를 정리하면 길이 또렷해져요.',
+        '작은 즐거움이 곳곳에 숨어 있는 날이에요. 좋아하는 음악 한 곡이 기분을 바꿔줄 거예요.',
+        '주변과 보폭을 맞추면 일이 한결 수월해져요. 혼자 다 짊어지지 않아도 괜찮아요.' ] },
+    { min: 0, label: '쉼(休)', msgs: [
+        '오늘은 숨을 고르며 힘을 모으는 날이에요. 무리한 약속보다 나를 돌보는 시간이 다음 행운을 불러와요.',
+        '마음이 조금 분주할 수 있지만 지나가는 구름일 뿐이에요. 중요한 결정은 하루 미뤄도 괜찮아요.',
+        '말 한마디를 고르게 다듬으면 오해가 비켜 가요. 차분함이 오늘의 부적이에요.',
+        '계획대로 되지 않아도 괜찮은 날이에요. 돌아가는 길에서 뜻밖의 좋은 것을 발견할 수 있어요.' ] }
+];
+
+const CATEGORIES = [
+    { key: 'love', name: '💗 애정운', msgs: [
+        '솔직한 마음을 가볍게 표현해 보세요. 상대도 같은 마음을 기다리고 있을지 몰라요.',
+        '새로운 만남보다 지금 곁의 인연을 챙기면 따뜻한 일이 생겨요.',
+        '우연한 대화에서 설렘이 시작될 수 있어요. 오늘은 알림 소리를 조금 더 반겨 보세요.',
+        '서운했던 일은 부드러운 말투로 풀어 보세요. 생각보다 쉽게 마음이 닿아요.',
+        '혼자만의 시간도 연애운을 키워요. 나를 아끼는 모습이 매력으로 비쳐요.',
+        '함께 맛있는 것을 먹으면 관계가 한층 가까워지는 날이에요.' ] },
+    { key: 'money', name: '💰 금전운', msgs: [
+        '충동구매만 조심하면 지갑이 든든하게 지켜지는 날이에요.',
+        '작은 수입이나 할인 소식이 들어올 수 있어요. 꼼꼼히 확인해 보세요.',
+        '돈 이야기는 숫자를 정확히 적어두면 깔끔하게 마무리돼요.',
+        '지출 목록을 한 번 정리하면 새는 돈을 찾을 수 있어요.',
+        '누군가에게 베푼 작은 호의가 나중에 복으로 돌아와요.',
+        '큰돈이 오가는 결정은 하루 이틀 더 살펴본 뒤에 해도 늦지 않아요.' ] },
+    { key: 'work', name: '📜 일·학업운', msgs: [
+        '미뤄둔 일을 하나만 끝내도 하루가 가벼워져요.',
+        '떠오른 아이디어를 메모해 두세요. 나중에 큰 도움이 돼요.',
+        '협업 운이 좋아요. 먼저 도움을 청하면 일이 빨리 풀려요.',
+        '꼼꼼함이 빛나는 날이에요. 한 번 더 확인하는 습관이 칭찬으로 돌아와요.',
+        '새로운 것을 배우기 좋은 날이에요. 짧은 강의나 책 한 장도 좋아요.',
+        '말보다 결과로 보여주기 좋은 날이에요. 묵묵히 해낸 일이 인정받아요.' ] },
+    { key: 'condition', name: '🍵 컨디션', msgs: [
+        '따뜻한 차 한 잔과 함께 잠깐 쉬어 가면 기운이 돌아와요.',
+        '가벼운 산책이 머리를 맑게 해줘요.',
+        '오늘은 조금 일찍 잠자리에 들면 내일의 운이 더 좋아져요.',
+        '물을 자주 마시고 어깨를 한 번 쭉 펴 보세요.',
+        '좋아하는 사람과의 수다가 최고의 충전이 되는 날이에요.',
+        '할 일 목록을 줄이면 마음의 여유가 생겨요.' ] }
+];
+
+const LUCKY_COLORS = [
+    ['자주색', '#8e3b8f'], ['금색', '#e6c687'], ['하늘색', '#8cc8f0'], ['연두색', '#a8d672'],
+    ['상아색', '#f4ecd6'], ['남색', '#2c3a7a'], ['살구색', '#f6b48f'], ['은색', '#c9ccd4'],
+    ['진홍색', '#b3203a'], ['청록색', '#2a9d8f'], ['베이지', '#d9c3a0'], ['라벤더', '#b9a7e6']
+];
+const LUCKY_DIRS = ['동쪽', '서쪽', '남쪽', '북쪽', '동남쪽', '동북쪽', '서남쪽', '서북쪽'];
+const LUCKY_ITEMS = ['손수건', '따뜻한 차', '작은 거울', '핸드크림', '노트와 펜', '동전 하나', '책갈피', '이어폰', '머리끈', '사탕'];
+
+// 12시진 (한국 표준시 기준 30분 보정)
+const SIJIN = [
+    { k: '자시', t: '23:30~01:29' }, { k: '축시', t: '01:30~03:29' }, { k: '인시', t: '03:30~05:29' },
+    { k: '묘시', t: '05:30~07:29' }, { k: '진시', t: '07:30~09:29' }, { k: '사시', t: '09:30~11:29' },
+    { k: '오시', t: '11:30~13:29' }, { k: '미시', t: '13:30~15:29' }, { k: '신시', t: '15:30~17:29' },
+    { k: '유시', t: '17:30~19:29' }, { k: '술시', t: '19:30~21:29' }, { k: '해시', t: '21:30~23:29' }
+];
+
+const TTI = [
+    { name: '쥐', hanja: '子', emoji: '🐭', trait: '재치 있고 눈치가 빨라 기회를 먼저 알아보는 띠예요.' },
+    { name: '소', hanja: '丑', emoji: '🐮', trait: '묵묵하고 성실해 결국 원하는 것을 이뤄내는 띠예요.' },
+    { name: '호랑이', hanja: '寅', emoji: '🐯', trait: '용기 있고 당당해 주변을 이끄는 힘이 있는 띠예요.' },
+    { name: '토끼', hanja: '卯', emoji: '🐰', trait: '다정하고 섬세해 사람들의 마음을 편하게 해주는 띠예요.' },
+    { name: '용', hanja: '辰', emoji: '🐲', trait: '포부가 크고 에너지가 넘쳐 큰 흐름을 타는 띠예요.' },
+    { name: '뱀', hanja: '巳', emoji: '🐍', trait: '지혜롭고 신중해 한 번 정한 일은 끝까지 해내는 띠예요.' },
+    { name: '말', hanja: '午', emoji: '🐴', trait: '자유롭고 활동적이라 움직일수록 운이 열리는 띠예요.' },
+    { name: '양', hanja: '未', emoji: '🐑', trait: '온화하고 배려심이 깊어 좋은 사람들이 모여드는 띠예요.' },
+    { name: '원숭이', hanja: '申', emoji: '🐵', trait: '재주가 많고 유쾌해 어디서든 빛나는 띠예요.' },
+    { name: '닭', hanja: '酉', emoji: '🐔', trait: '부지런하고 꼼꼼해 주변의 신뢰를 얻는 띠예요.' },
+    { name: '개', hanja: '戌', emoji: '🐶', trait: '의리 있고 정직해 오래가는 인연을 만드는 띠예요.' },
+    { name: '돼지', hanja: '亥', emoji: '🐷', trait: '너그럽고 복이 많아 나눌수록 더 채워지는 띠예요.' }
+];
+const TTI_DAILY = [
+    '오늘은 먼저 연락하는 쪽에 행운이 따라요.',
+    '주변을 정리하면 막혔던 일이 술술 풀려요.',
+    '익숙한 길 대신 새로운 길로 가 보면 좋은 일이 생겨요.',
+    '웃어른이나 선배의 한마디가 큰 힌트가 돼요.',
+    '작은 약속을 지키는 것이 큰 신뢰로 이어지는 날이에요.',
+    '오전보다 오후에 운이 더 활짝 열려요.',
+    '계획을 소리 내어 말해 보세요. 말한 대로 이뤄지는 기운이 있어요.',
+    '문득 떠오른 사람이 있다면 안부를 전해 보세요.',
+    '가벼운 내기나 게임에서 웃을 일이 생겨요.',
+    '오늘은 듣는 쪽에 서면 더 많은 것을 얻어요.',
+    '좋아하는 공간에 머물면 기운이 차오르는 날이에요.',
+    '작은 선물이 관계를 한층 단단하게 만들어 줘요.'
+];
+
+// [시작 월, 시작 일, 이름, 기호, 성향]
+const STARS = [
+    [1, 20, '물병자리', '♒', '독창적이고 자유로운 생각으로 세상을 새롭게 보는'],
+    [2, 19, '물고기자리', '♓', '감수성이 풍부하고 공감 능력이 뛰어난'],
+    [3, 21, '양자리', '♈', '열정적이고 추진력이 강한'],
+    [4, 20, '황소자리', '♉', '꾸준하고 믿음직한'],
+    [5, 21, '쌍둥이자리', '♊', '호기심이 많고 말솜씨가 좋은'],
+    [6, 22, '게자리', '♋', '따뜻하고 정이 많은'],
+    [7, 23, '사자자리', '♌', '당당하고 존재감이 빛나는'],
+    [8, 23, '처녀자리', '♍', '섬세하고 성실한'],
+    [9, 23, '천칭자리', '♎', '균형 감각과 미적 감각이 뛰어난'],
+    [10, 23, '전갈자리', '♏', '깊이 있고 집중력이 강한'],
+    [11, 23, '사수자리', '♐', '낙천적이고 모험을 사랑하는'],
+    [12, 22, '염소자리', '♑', '책임감 있고 목표를 끝까지 이루는']
+];
+const STAR_DAILY = [
+    '반짝이는 아이디어가 떠오르는 날이에요. 바로 메모해 두세요.',
+    '대화 운이 좋아요. 평소 하고 싶던 말을 꺼내 보세요.',
+    '작은 친절이 큰 인연으로 이어지는 날이에요.',
+    '집중력이 높아지는 날이에요. 중요한 일은 오전에 끝내 보세요.',
+    '마음이 끌리는 취미에 시간을 써 보세요. 에너지가 채워져요.',
+    '뜻밖의 칭찬을 듣게 될 수 있어요. 기쁘게 받아들이세요.',
+    '정리할수록 운이 들어오는 날이에요. 책상부터 가볍게 비워 보세요.',
+    '새로운 사람과의 만남이 좋은 자극이 돼요.',
+    '한 박자 쉬어 가면 실수가 줄어드는 날이에요.',
+    '계획했던 일을 실천하기 좋은 날이에요. 시작이 반이에요.',
+    '가까운 사람과 보내는 시간이 큰 위로가 되는 날이에요.',
+    '오늘은 나만의 속도를 지키는 것이 행운의 열쇠예요.'
+];
+
+const TAROT = [
+    ['0', '바보', 'THE FOOL', '새로운 시작', '두려움보다 설렘이 큰 출발의 카드예요. 완벽하게 준비되지 않았어도 첫걸음을 떼면 길이 보이기 시작해요.'],
+    ['I', '마법사', 'THE MAGICIAN', '실행력', '필요한 재료는 이미 손안에 있어요. 생각만 하던 일을 오늘 작게라도 실행해 보세요.'],
+    ['II', '고위 여사제', 'THE HIGH PRIESTESS', '직관', '조용히 마음의 목소리에 귀 기울일 때예요. 답은 밖이 아니라 안에 있어요.'],
+    ['III', '여황제', 'THE EMPRESS', '풍요', '돌봄과 풍요의 카드예요. 나와 주변을 아낄수록 좋은 것이 더 많이 모여요.'],
+    ['IV', '황제', 'THE EMPEROR', '안정', '기준을 세우고 질서를 잡으면 흔들림이 줄어들어요. 오늘은 책임감이 빛나는 날이에요.'],
+    ['V', '교황', 'THE HIEROPHANT', '조언', '믿을 만한 사람의 조언이 큰 도움이 돼요. 혼자 고민하지 말고 물어보세요.'],
+    ['VI', '연인', 'THE LOVERS', '조화로운 선택', '마음이 끌리는 쪽과 옳다고 느끼는 쪽이 같다면 망설이지 마세요. 관계에 따뜻한 바람이 불어요.'],
+    ['VII', '전차', 'THE CHARIOT', '전진', '목표를 향해 힘차게 나아갈 때예요. 방향만 분명하면 속도는 자연히 붙어요.'],
+    ['VIII', '힘', 'STRENGTH', '부드러운 용기', '진짜 힘은 다정함에서 나와요. 차분하게 대하면 어려운 상황도 순하게 풀려요.'],
+    ['IX', '은둔자', 'THE HERMIT', '성찰', '잠시 혼자만의 시간을 가지면 흐릿하던 것이 또렷해져요. 쉬어 가는 것도 전진이에요.'],
+    ['X', '운명의 수레바퀴', 'WHEEL OF FORTUNE', '전환점', '흐름이 바뀌는 신호예요. 다가오는 변화를 기회로 받아들여 보세요.'],
+    ['XI', '정의', 'JUSTICE', '균형', '공정하고 솔직한 태도가 좋은 결과를 불러와요. 정리할 일은 오늘 깔끔하게 매듭지어 보세요.'],
+    ['XII', '매달린 사람', 'THE HANGED MAN', '관점의 전환', '잠시 멈춰 다른 각도에서 바라보면 새로운 답이 보여요. 기다림에도 의미가 있어요.'],
+    ['XIII', '죽음', 'DEATH', '마무리와 새 출발', '이름과 달리 낡은 것을 보내고 새것을 맞이하라는 카드예요. 끝은 곧 시작이에요.'],
+    ['XIV', '절제', 'TEMPERANCE', '조화', '지나치지도 모자라지도 않게. 균형을 맞추면 마음도 일도 편안해져요.'],
+    ['XV', '악마', 'THE DEVIL', '습관 점검', '나를 묶어두는 습관이나 집착이 있는지 살펴보라는 카드예요. 알아차리는 순간 이미 자유로워지기 시작해요.'],
+    ['XVI', '탑', 'THE TOWER', '깨달음의 변화', '예상 밖의 일이 생겨도 더 단단한 것을 세우기 위한 과정이에요. 흔들림 뒤에 맑은 하늘이 와요.'],
+    ['XVII', '별', 'THE STAR', '희망', '상처가 아물고 희망이 반짝이는 카드예요. 바라는 일을 마음속에 또렷이 그려 보세요.'],
+    ['XVIII', '달', 'THE MOON', '직감과 신중함', '모든 것이 선명하지 않은 날이에요. 내 직감을 믿되, 큰 결정은 천천히 내려 보세요.'],
+    ['XIX', '태양', 'THE SUN', '기쁨', '밝고 따뜻한 에너지가 가득한 카드예요. 오늘은 마음껏 웃고 즐겨도 좋아요.'],
+    ['XX', '심판', 'JUDGEMENT', '반가운 소식', '오래 기다린 대답이나 다시 찾아오는 기회가 있어요. 지난 노력이 보상받는 흐름이에요.'],
+    ['XXI', '세계', 'THE WORLD', '완성', '하나의 여정이 아름답게 마무리되는 카드예요. 스스로를 충분히 칭찬해 주세요.']
+];
+
+const QUICK_MENU = [
+    { icon: '☀️', label: '오늘의 운세', tab: 'today' },
+    { icon: '🐉', label: '띠별 운세', tab: 'tti' },
+    { icon: '✨', label: '별자리 운세', tab: 'star' },
+    { icon: '🃏', label: '오늘의 타로', tab: 'tarot' },
+    { icon: '☯️', label: '정통 사주', soon: true },
+    { icon: '💞', label: '궁합', soon: true }
+];
+const CATEGORY_FILTERS = ['전체', '궁합', '재회', '이직·사업', '개운', '연애'];
+
+// 사이드 메뉴 '심층 풀이' (준비 중 — 누르면 질문하기 화면에 제목이 채워져요)
+const DRAWER_MENU = [
+    { title: '신점 · 비록', items: ['신탁농시 타로 리딩', '성상궤도 운명 지도', '월영심연 무의식 분석', '만신통찰 무당사주', '심야신당 공포체험 사주'] },
+    { title: '사주 · 운의 흐름', items: ['운명총론 종합사주', '신년운세(新年運勢)', '대운항로 대운사주', '말년대운 말년사주', '전생인연 전생사주', '제살개운 살풀이사주', '정문일침 팩폭사주'] },
+    { title: '연애 · 궁합', items: ['재회 가능성 타이밍', '천생연분 평생궁합', '속마음 투시 연애운'], shaman: 'seolryeong' },
+    { title: '재물 · 직업', items: ['평생 재물운 흐름', '이직 및 사업운'], shaman: 'hanseong' }
+];
+
+// 이야기 노트 (창작 캐릭터 설정)
+const STORIES = {
+    seolryeong: { title: '"붉은 실은 눈을 감아야 보이는 법"', desc: '어릴 적부터 사람들 손목에 감긴 붉은 실이 보였다는 신녀. 엉킨 실을 풀어주다 보니 어느새 인연을 잇는 일을 맡게 되었다고 해요.' },
+    mansanwol: { title: '"달이 기울어도 사라지는 건 아니야"', desc: '보름마다 산 위 신당에서 달빛을 받아 적는 무녀. 떠난 마음과 남은 마음의 방향을 달의 모양으로 읽어낸다는 설정이에요.' },
+    hanseong: { title: '"막힌 길은 깃발이 먼저 안다"', desc: '오방기 다섯 깃발을 들고 장터를 누비던 도령. 바람이 어느 깃발을 흔드는지 보고 사람들의 갈 길을 짚어 주었다고 해요.' },
+    jupan: { title: '"근심도 셈해 보면 작아진다네"', desc: '할머니에게 물려받은 낡은 주판으로 운의 흐름을 셈하는 만신. 무거운 마음을 숫자처럼 하나씩 덜어내는 법을 일러줘요.' },
+    jisua: { title: '"꽃은 때가 되면 핀단다"', desc: '신당 마당에 사계절 꽃을 가꾸는 다정한 만신. 꽃이 피는 순서로 사람의 매력과 인연의 때를 알아본다는 설정이에요.' }
+};
+
+/* =========================================================
+   4. 같은 입력 → 같은 결과를 만드는 계산 도구
+   ========================================================= */
+function hashString(str) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h1 >>> 0) ^ (h2 >>> 0);
+}
+function seededRandom(seedText) {
+    let a = hashString(seedText) >>> 0;
+    return function () {
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+const pick = (rand, arr) => arr[Math.floor(rand() * arr.length)];
+const pad = n => String(n).padStart(2, '0');
+function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+function todayLabel() {
+    const d = new Date();
+    const w = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${w})`;
+}
+function profileKey(p) {
+    return `${p.y}-${pad(p.m)}-${pad(p.d)}|${p.cal}${p.leap ? '-leap' : ''}|${p.time}`;
+}
+function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/* =========================================================
+   5. 운세 계산
+   ========================================================= */
+function calcToday(p) {
+    const r = seededRandom(`today|${profileKey(p)}|${todayKey()}`);
+    const total = 62 + Math.floor(r() * 37);              // 62~98점
+    const grade = GRADES.find(g => total >= g.min);
+    const msg = pick(r, grade.msgs);
+    const cats = CATEGORIES.map(c => ({ name: c.name, score: 55 + Math.floor(r() * 44), msg: pick(r, c.msgs) }));
+    const color = pick(r, LUCKY_COLORS);
+    return {
+        total, grade: grade.label, msg, cats,
+        lucky: { color, number: 1 + Math.floor(r() * 9), dir: pick(r, LUCKY_DIRS), item: pick(r, LUCKY_ITEMS), time: pick(r, SIJIN) }
+    };
+}
+function ttiIndex(year) { return ((year - 4) % 12 + 12) % 12; }
+function calcTti(p) {
+    const t = TTI[ttiIndex(p.y)];
+    const r = seededRandom(`tti|${t.name}|${todayKey()}`);   // 같은 띠는 같은 날 같은 운세
+    return { ...t, daily: pick(r, TTI_DAILY), score: 60 + Math.floor(r() * 38) };
+}
+function starOf(m, d) {
+    let found = STARS[11]; // 1월 1일~19일은 염소자리
+    for (const s of STARS) { if (m > s[0] || (m === s[0] && d >= s[1])) found = s; }
+    return found;
+}
+function calcStar(p) {
+    if (p.cal !== 'solar') return null;
+    const s = starOf(p.m, p.d);
+    const r = seededRandom(`star|${s[2]}|${todayKey()}`);
+    return { name: s[2], symbol: s[3], trait: s[4], daily: pick(r, STAR_DAILY), score: 60 + Math.floor(r() * 38) };
+}
+function tarotDeck(p) {
+    const r = seededRandom(`tarot|${profileKey(p)}|${todayKey()}`);
+    const idx = TAROT.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return idx.slice(0, 3);
+}
+
+/* =========================================================
+   6. 상태 & 화면 전환 (뒤로가기 버튼 지원)
+   ========================================================= */
+const state = {
+    slide: 0,
+    shaman: SHAMANS[0],
+    profile: null,
+    tab: 'today',
+    pendingTab: 'today',
+    step: 1,
+    cal: 'solar',
+    time: 'unknown',
+    tarotPick: null
+};
+
+function showView(id, mode = 'push') {
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+    if (id) document.getElementById(id).scrollTop = 0;
+    document.body.style.overflow = id ? 'hidden' : '';
+    if (mode === 'push') history.pushState({ view: id }, '');
+    if (mode === 'replace') history.replaceState({ view: id }, '');
+}
+window.addEventListener('popstate', e => {
+    closeDrawer(); closeConsult(); closePolicy(); closeStories(); closeWelcome();
+    const v = e.state && e.state.view;
+    if (v === 'resultView' && !state.profile) { showView(null, 'none'); return; }
+    showView(v || null, 'none');
+});
+function goHome() {
+    closeDrawer();
+    if (document.querySelector('.view.active')) showView(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let toastTimer;
+function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function comingSoon(name) { toast(`${name}은(는) 준비 중이에요. 곧 열릴게요!`); }
+
+function avatarHTML(s, size) {
+    return `<div class="avatar avatar-${size}" style="--c1:${s.c1};--c2:${s.c2}">
+        <span class="avatar-glyph">${s.hanja}</span>
+        ${s.img ? `<img src="${s.img}" alt="${s.name}"${s.imgPos ? ` style="object-position:${s.imgPos}"` : ''} onerror="this.remove()">` : ''}
+    </div>`;
+}
+
+/* =========================================================
+   7. 홈 화면
+   ========================================================= */
+function currentSlide() { return SHAMANS[state.slide]; }
+function renderSlider() {
+    const s = currentSlide();
+    const art = document.getElementById('heroArt');
+    art.style.opacity = '0.3';
+    setTimeout(() => { art.innerHTML = avatarHTML(s, 'hero'); art.style.opacity = '1'; }, 120);
+    document.getElementById('heroBadge').textContent = `${state.slide + 1} / ${SHAMANS.length} · ${s.role}`;
+    document.getElementById('heroSubtag').textContent = s.subtag;
+    document.getElementById('heroTitle').textContent = s.title;
+    document.getElementById('heroSubtitle').textContent = `"${s.subtitle}"`;
+    document.getElementById('heroBtn').textContent = `${s.name}에게 오늘의 운세 듣기 (무료) ›`;
+    document.getElementById('sliderDots').innerHTML = SHAMANS.map((_, i) =>
+        `<button class="dot-indicator ${i === state.slide ? 'active' : ''}" aria-label="${i + 1}번째" onclick="goSlide(${i})"></button>`).join('');
+}
+function slideBy(dir, e) { if (e) e.stopPropagation(); state.slide = (state.slide + dir + SHAMANS.length) % SHAMANS.length; renderSlider(); }
+function goSlide(i) { state.slide = i; renderSlider(); }
+
+// 손가락으로 밀어서 넘기기
+(function enableSwipe() {
+    const el = document.getElementById('heroBanner');
+    let x0 = null;
+    el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 45) { slideBy(dx < 0 ? 1 : -1); el.dataset.swiped = '1'; setTimeout(() => delete el.dataset.swiped, 300); }
+        x0 = null;
+    });
+    el.addEventListener('click', e => { if (el.dataset.swiped) e.stopImmediatePropagation(); }, true);
+})();
+
+function renderQuickMenu() {
+    document.getElementById('quickGrid').innerHTML = QUICK_MENU.map(q => q.soon
+        ? `<button class="quick-item soon" onclick="comingSoon('${q.label}')"><span class="soon-pill">준비 중</span><span class="quick-icon">${q.icon}</span><span class="quick-label">${q.label}</span></button>`
+        : `<button class="quick-item" onclick="startFortune(state.shaman, '${q.tab}')"><span class="quick-icon">${q.icon}</span><span class="quick-label">${q.label}</span></button>`
+    ).join('');
+}
+
+function renderCategories() {
+    document.getElementById('categoryScroll').innerHTML = CATEGORY_FILTERS.map((c, i) =>
+        `<button class="chip-pill ${i === 0 ? 'active' : ''}" onclick="filterShamans('${c}', this)">${c}</button>`).join('');
+}
+function filterShamans(cat, btn) {
+    document.querySelectorAll('.chip-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderShamanList(cat);
+    if (cat !== '전체') document.getElementById('shamanSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderShamanList(filter = '전체') {
+    const list = filter === '전체' ? SHAMANS : SHAMANS.filter(s => s.category === filter);
+    document.getElementById('shamanList').innerHTML = list.map(s => `
+        <div class="shaman-item-row" onclick="openProfile(SHAMANS[${SHAMANS.indexOf(s)}])">
+            ${avatarHTML(s, 'md')}
+            <div class="shaman-meta">
+                <span class="shaman-tag-chip">${s.role}</span>
+                <div class="shaman-main-name">${s.name}</div>
+                <div class="shaman-subline">${s.desc}</div>
+            </div>
+            <div class="chev">›</div>
+        </div>`).join('');
+}
+
+/* =========================================================
+   8. 만신 프로필
+   ========================================================= */
+function openProfile(s) {
+    state.shaman = s;
+    document.getElementById('profileHero').innerHTML = avatarHTML(s, 'lg') + '<div class="profile-fade"></div>';
+    document.getElementById('profileBody').innerHTML = `
+        <span class="shaman-tag-chip">${s.role}</span>
+        <h2 class="profile-name">${s.name}</h2>
+        <p class="profile-desc">${s.desc}</p>
+        <div class="tag-row">${s.tags.map(t => `<span class="tag"># ${t}</span>`).join('')}</div>
+        <div class="mini-title">이런 고민을 함께 봐요</div>
+        <div class="worry-list">${s.worries.map(w => `<div class="worry-item">💬 ${w}</div>`).join('')}</div>
+        <div class="char-notice">ⓘ ${s.name}은(는) 운세를 풀어주는 캐릭터예요. 지금은 무료 운세를 안내하고, 실제 선생님과의 1:1 상담은 준비 중이에요.</div>
+        <div class="stack">
+            <button class="btn-primary" onclick="startFortune(SHAMANS[${SHAMANS.indexOf(s)}], 'today')">${s.name}에게 무료 오늘의 운세 듣기</button>
+            <button class="btn-ghost" onclick="openQuestion(SHAMANS[${SHAMANS.indexOf(s)}])">💬 ${s.name}에게 고민 질문하기</button>
+        </div>`;
+    showView('profileView');
+}
+
+/* =========================================================
+   8-1. 질문하기
+   ========================================================= */
+function openQuestion(s, preset) {
+    s = s || state.shaman;
+    state.shaman = s;
+    const idx = SHAMANS.indexOf(s);
+    document.getElementById('questionHero').innerHTML = avatarHTML(s, 'lg') + '<div class="profile-fade"></div>';
+    document.getElementById('questionRole').textContent = `${s.name} · ${s.role}`;
+    document.getElementById('questionQuote').innerHTML = '운명을 믿는 자여,<br>어떤 것이 궁금한가?';
+    document.getElementById('questionChips').innerHTML = s.worries.map((w, i) =>
+        `<button class="chip-question" onclick="submitQuestion(SHAMANS[${idx}].worries[${i}])">💬 ${w}</button>`).join('');
+    const btn = document.getElementById('questionFortuneBtn');
+    btn.textContent = `질문 대신 ${s.name}의 무료 오늘의 운세 보기 ›`;
+    btn.onclick = () => startFortune(s, 'today');
+    const input = document.getElementById('questionInput');
+    input.value = preset || '';
+    onQuestionInput();
+    showView('questionView', document.querySelector('.view.active') ? 'replace' : 'push');
+}
+function onQuestionInput() {
+    const has = document.getElementById('questionInput').value.trim().length > 0;
+    document.getElementById('btnSendQuestion').classList.toggle('active', has);
+}
+function submitQuestion(text) {
+    const q = (text || document.getElementById('questionInput').value).trim();
+    if (!q) { toast('궁금한 것을 먼저 적어 주세요'); document.getElementById('questionInput').focus(); return; }
+    openConsult(q);
+}
+
+/* =========================================================
+   9. 정보 입력 (2단계)
+   ========================================================= */
+function startFortune(shaman, tab) {
+    state.shaman = shaman || state.shaman;
+    state.pendingTab = tab || 'today';
+    if (state.profile) { openResult(state.pendingTab, document.querySelector('.view.active') ? 'replace' : 'push'); return; }
+    openInput();
+}
+function openInput() {
+    const s = state.shaman;
+    state.step = 1;
+    document.getElementById('speakerAvatar1').innerHTML = avatarHTML(s, 'sm');
+    document.getElementById('speakerAvatar2').innerHTML = avatarHTML(s, 'sm');
+    document.getElementById('speech1').textContent = `${s.name}: 그대의 생년월일을 알려주게.`;
+
+    const saved = state.profile || loadProfile();
+    if (saved) {
+        document.getElementById('nickInput').value = saved.nick || '';
+        document.getElementById('birthInput').value = `${saved.y}.${pad(saved.m)}.${pad(saved.d)}`;
+        document.getElementById('leapCheck').checked = !!saved.leap;
+        document.getElementById('rememberCheck').checked = !!loadProfile();
+        setCalendar(saved.cal);
+        state.time = saved.time;
+    } else {
+        setCalendar(state.cal);
+    }
+    renderTimeGrid();
+    renderInputStep();
+    validateBirth(false);
+    showView('inputView', document.querySelector('.view.active') ? 'replace' : 'push');
+}
+function renderInputStep() {
+    document.getElementById('step1').style.display = state.step === 1 ? 'block' : 'none';
+    document.getElementById('step2').style.display = state.step === 2 ? 'block' : 'none';
+    document.getElementById('inputStepLabel').textContent = `${state.step} / 2`;
+    document.getElementById('progressFill').style.width = state.step === 1 ? '50%' : '100%';
+    const btn = document.getElementById('inputNextBtn');
+    btn.textContent = state.step === 1 ? '다음' : '운세 보기';
+    btn.disabled = state.step === 1 ? !validateBirth(false) : false;
+}
+function inputBack() {
+    if (state.step === 2) { state.step = 1; renderInputStep(); return; }
+    history.back();
+}
+function inputNext() {
+    if (state.step === 1) {
+        if (!validateBirth(true)) return;
+        state.step = 2; renderInputStep(); return;
+    }
+    const b = validateBirth(true);
+    const profile = {
+        nick: document.getElementById('nickInput').value.trim().slice(0, 10),
+        y: b.y, m: b.m, d: b.d,
+        cal: state.cal,
+        leap: state.cal === 'lunar' && document.getElementById('leapCheck').checked,
+        time: state.time
+    };
+    state.profile = profile;
+    if (document.getElementById('rememberCheck').checked) saveProfile(profile); else clearProfile(true);
+    state.tarotPick = null;
+    showLoading(() => openResult(state.pendingTab, 'replace'));
+}
+function onBirthInput(el) {
+    const digits = el.value.replace(/\D/g, '').slice(0, 8);
+    let out = digits.slice(0, 4);
+    if (digits.length > 4) out += '.' + digits.slice(4, 6);
+    if (digits.length > 6) out += '.' + digits.slice(6, 8);
+    el.value = out;
+    const ok = validateBirth(digits.length === 8);
+    document.getElementById('inputNextBtn').disabled = !ok;
+}
+function validateBirth(showError) {
+    const v = document.getElementById('birthInput').value.replace(/\D/g, '');
+    const err = document.getElementById('birthError');
+    const fail = msg => { if (showError) err.textContent = msg; return false; };
+    err.textContent = '';
+    if (v.length !== 8) return fail('생년월일 8자리를 입력해 주세요. 예) 19950515');
+    const y = +v.slice(0, 4), m = +v.slice(4, 6), d = +v.slice(6, 8);
+    const thisYear = new Date().getFullYear();
+    if (y < 1920 || y > thisYear) return fail(`1920년부터 ${thisYear}년 사이로 입력해 주세요.`);
+    if (m < 1 || m > 12) return fail('월은 01~12 사이로 입력해 주세요.');
+    const maxDay = state.cal === 'lunar' ? 30 : new Date(y, m, 0).getDate();
+    if (d < 1 || d > maxDay) return fail(`${m}월은 ${maxDay}일까지 있어요.`);
+    if (state.cal === 'solar' && new Date(y, m - 1, d) > new Date()) return fail('오늘 이후 날짜는 입력할 수 없어요.');
+    return { y, m, d };
+}
+function setCalendar(cal) {
+    state.cal = cal;
+    document.querySelectorAll('#calSeg button').forEach(b => b.classList.toggle('active', b.dataset.cal === cal));
+    document.getElementById('leapRow').style.display = cal === 'lunar' ? 'flex' : 'none';
+    const filled = document.getElementById('birthInput').value.replace(/\D/g, '').length === 8;
+    document.getElementById('inputNextBtn').disabled = !validateBirth(filled);
+}
+function renderTimeGrid() {
+    const btns = [`<button class="time-btn full ${state.time === 'unknown' ? 'active' : ''}" onclick="setTime('unknown')">시간 모름</button>`]
+        .concat(SIJIN.map(s => `<button class="time-btn ${state.time === s.k ? 'active' : ''}" onclick="setTime('${s.k}')">${s.k}<small>${s.t}</small></button>`));
+    document.getElementById('timeGrid').innerHTML = btns.join('');
+}
+function setTime(t) { state.time = t; renderTimeGrid(); }
+
+function showLoading(done) {
+    const s = state.shaman;
+    document.getElementById('loadingText').innerHTML = `${s.name}이(가) 그대의 운을 살피는 중...<br><span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;">잠시만 기다려 주세요</span>`;
+    const el = document.getElementById('loadingOverlay');
+    el.classList.add('active');
+    setTimeout(() => { el.classList.remove('active'); done(); }, 1300);
+}
+
+/* 기기 저장 (선택) */
+function saveProfile(p) { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(p)); } catch (e) {} }
+function loadProfile() { try { return JSON.parse(localStorage.getItem(CONFIG.storageKey)); } catch (e) { return null; } }
+function clearProfile(silent) {
+    try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {}
+    if (!silent) { state.profile = null; toast('이 기기에 저장된 정보를 지웠어요'); }
+}
+
+/* =========================================================
+   10. 결과 화면
+   ========================================================= */
+function openResult(tab, mode) {
+    renderResultHead();
+    renderCta();
+    setTab(tab || 'today');
+    showView('resultView', mode);
+}
+function renderResultHead() {
+    const p = state.profile;
+    const t = TTI[ttiIndex(p.y)];
+    const star = p.cal === 'solar' ? starOf(p.m, p.d) : null;
+    const name = p.nick ? escapeHTML(p.nick) : '당신';
+    const timeLabel = p.time === 'unknown' ? '시간 모름' : p.time;
+    document.getElementById('resultHead').innerHTML = `
+        <div class="result-date">${todayLabel()}</div>
+        <h2 class="result-title">${name}님의 오늘 이야기</h2>
+        <div class="result-meta">
+            <span class="tag">${p.cal === 'solar' ? '양력' : '음력'}${p.leap ? '(윤달)' : ''} ${p.y}.${pad(p.m)}.${pad(p.d)}</span>
+            <span class="tag">${timeLabel}</span>
+            <span class="tag">${t.emoji} ${t.name}띠</span>
+            ${star ? `<span class="tag">${star[3]} ${star[2]}</span>` : ''}
+            <button class="link-btn" onclick="openInput()">정보 수정</button>
+        </div>`;
+}
+function setTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('#resultTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    const panel = document.getElementById('resultPanel');
+    const p = state.profile;
+    if (tab === 'today') panel.innerHTML = todayPanel(p);
+    if (tab === 'tti') panel.innerHTML = ttiPanel(p);
+    if (tab === 'star') panel.innerHTML = starPanel(p);
+    if (tab === 'tarot') panel.innerHTML = tarotPanel(p);
+}
+function voiceCard() {
+    const s = state.shaman;
+    const r = seededRandom(`voice|${s.id}|${profileKey(state.profile)}|${todayKey()}`);
+    return `<div class="card voice">${avatarHTML(s, 'sm')}<div><div class="voice-name">${s.name}의 한마디</div><div class="voice-text">"${pick(r, s.voices)}"</div></div></div>`;
+}
+function todayPanel(p) {
+    const f = calcToday(p);
+    return `<div class="panel">
+        <div class="card score-card">
+            <div class="score-ring" style="--deg:${f.total * 3.6}deg"><div><b>${f.total}</b><span>점</span></div></div>
+            <div><div class="grade">${f.grade}</div><p class="body-text">${f.msg}</p></div>
+        </div>
+        ${voiceCard()}
+        <div class="panel-title">분야별 운세</div>
+        <div class="card">${f.cats.map(c => `
+            <div class="cat-row">
+                <div class="cat-top"><span class="cat-name">${c.name}</span><span class="cat-score">${c.score}점</span></div>
+                <div class="bar"><i style="width:${c.score}%"></i></div>
+                <p class="cat-msg">${c.msg}</p>
+            </div>`).join('')}
+        </div>
+        <div class="panel-title">오늘의 행운</div>
+        <div class="card lucky-grid">
+            <div class="lucky-item"><div class="lucky-label">행운의 색</div><div class="lucky-value"><span class="swatch" style="background:${f.lucky.color[1]}"></span>${f.lucky.color[0]}</div></div>
+            <div class="lucky-item"><div class="lucky-label">행운의 숫자</div><div class="lucky-value">${f.lucky.number}</div></div>
+            <div class="lucky-item"><div class="lucky-label">행운의 방향</div><div class="lucky-value">${f.lucky.dir}</div></div>
+            <div class="lucky-item"><div class="lucky-label">행운의 물건</div><div class="lucky-value">${f.lucky.item}</div></div>
+            <div class="lucky-item wide"><div class="lucky-label">좋은 시간대</div><div class="lucky-value">${f.lucky.time.k} (${f.lucky.time.t})</div></div>
+        </div>
+    </div>`;
+}
+function ttiPanel(p) {
+    const t = calcTti(p);
+    const nearNewYear = p.cal === 'solar' && p.m <= 2;
+    return `<div class="panel">
+        <div class="card">
+            <div class="big-symbol">${t.emoji}</div>
+            <div class="big-name">${t.name}띠 (${t.hanja})</div>
+            <div class="big-sub">${p.y}년생</div>
+            <p class="body-text" style="margin-bottom:14px;">${t.trait}</p>
+            <div class="cat-row" style="padding:0;border:none;">
+                <div class="cat-top"><span class="cat-name">오늘의 ${t.name}띠 운</span><span class="cat-score">${t.score}점</span></div>
+                <div class="bar"><i style="width:${t.score}%"></i></div>
+                <p class="cat-msg">${t.daily}</p>
+            </div>
+        </div>
+        ${nearNewYear ? `<div class="info-box">ⓘ 1~2월생은 설날(또는 입춘) 전에 태어났다면 앞 해의 띠일 수 있어요. 정확한 띠는 정통 사주에서 알려드릴게요.</div>` : ''}
+        ${voiceCard()}
+    </div>`;
+}
+function starPanel(p) {
+    const s = calcStar(p);
+    if (!s) {
+        return `<div class="panel">
+            <div class="info-box">ⓘ 별자리는 양력 생일을 기준으로 정해져요. 양력 생일로 다시 입력하면 별자리 운세를 볼 수 있어요.</div>
+            <button class="btn-ghost" onclick="openInput()">양력으로 다시 입력하기</button>
+        </div>`;
+    }
+    return `<div class="panel">
+        <div class="card">
+            <div class="big-symbol" style="color:var(--gold-champagne);">${s.symbol}</div>
+            <div class="big-name">${s.name}</div>
+            <div class="big-sub">${p.m}월 ${p.d}일생</div>
+            <p class="body-text" style="margin-bottom:14px;">${s.trait} 별자리예요.</p>
+            <div class="cat-row" style="padding:0;border:none;">
+                <div class="cat-top"><span class="cat-name">오늘의 별자리 운</span><span class="cat-score">${s.score}점</span></div>
+                <div class="bar"><i style="width:${s.score}%"></i></div>
+                <p class="cat-msg">${s.daily}</p>
+            </div>
+        </div>
+        ${voiceCard()}
+    </div>`;
+}
+function tarotPanel(p) {
+    const deck = tarotDeck(p);
+    const picked = state.tarotPick;
+    const cards = deck.map((ci, pos) => {
+        const c = TAROT[ci];
+        const flipped = picked === pos;
+        const dim = picked !== null && !flipped;
+        return `<button class="tarot-card ${flipped ? 'flipped' : ''} ${dim ? 'dim' : ''}" aria-label="${pos + 1}번째 카드" onclick="pickTarot(${pos})">
+            <div class="tarot-face tarot-back">✦</div>
+            <div class="tarot-face tarot-front"><div class="tarot-num">${c[0]}</div><div class="tarot-star">✦</div><div class="tarot-name">${c[1]}</div><div class="tarot-en">${c[2]}</div></div>
+        </button>`;
+    }).join('');
+    let result = `<p class="body-text" style="text-align:center;color:var(--text-sub);">마음을 가라앉히고, 끌리는 카드 한 장을 골라 보세요.</p>`;
+    if (picked !== null) {
+        const c = TAROT[deck[picked]];
+        result = `<div class="card"><div class="grade">${c[1]} · ${c[3]}</div><p class="body-text">${c[4]}</p></div>${voiceCard()}`;
+    }
+    return `<div class="panel">
+        <div class="panel-title" style="text-align:center;">오늘의 타로 한 장</div>
+        <div class="tarot-row">${cards}</div>
+        ${result}
+    </div>`;
+}
+function pickTarot(pos) {
+    if (state.tarotPick !== null) return;
+    state.tarotPick = pos;
+    setTab('tarot');
+    // 카드 뒤집기 애니메이션
+    const btns = document.querySelectorAll('.tarot-card');
+    btns[pos].classList.remove('flipped');
+    requestAnimationFrame(() => requestAnimationFrame(() => btns[pos].classList.add('flipped')));
+}
+function renderCta() {
+    const s = state.shaman;
+    document.getElementById('ctaCard').innerHTML = `
+        <div class="cta-top">${avatarHTML(s, 'sm')}
+            <div><div class="cta-title">더 깊은 이야기가 궁금하다면</div>
+            <div class="cta-desc">궁합·재회·진로처럼 구체적인 고민은<br>검증된 선생님 1:1 상담으로 준비 중이에요.</div></div>
+        </div>
+        <div class="btn-row">
+            <button class="btn-primary" style="padding:13px;font-size:0.88rem;" onclick="openConsult()">상담 오픈 알림</button>
+            <button class="btn-ghost" style="font-size:0.88rem;" onclick="shareSite()">친구에게 공유</button>
+        </div>`;
+}
+
+/* =========================================================
+   11. 공유 / 상담 / 메뉴 / 안내
+   ========================================================= */
+async function shareSite() {
+    const url = location.href.split('#')[0].split('?')[0];   // 개인정보가 주소에 담기지 않도록 기본 주소만 공유
+    const data = { title: CONFIG.siteName, text: '무료로 오늘의 운세 봤어! 너도 봐봐 ✨', url };
+    try {
+        if (navigator.share) { await navigator.share(data); return; }
+        await navigator.clipboard.writeText(url);
+        toast('링크를 복사했어요');
+    } catch (e) {
+        if (e && e.name !== 'AbortError') toast('링크 복사에 실패했어요');
+    }
+}
+function openConsult(question) {
+    const s = state.shaman;
+    document.getElementById('consultAvatar').innerHTML = avatarHTML(s, 'sm');
+    document.getElementById('consultQuestion').innerHTML = question
+        ? `<div class="sheet-quote"><small>남겨 주신 고민</small>${escapeHTML(question)}</div>` : '';
+    const kakao = CONFIG.kakaoChannelUrl
+        ? `<a class="btn-kakao" style="display:block;text-decoration:none;" href="${CONFIG.kakaoChannelUrl}" target="_blank" rel="noopener">카카오톡 채널 추가하고 오픈 소식 받기</a>`
+        : `<button class="btn-ghost" onclick="closeConsult(); toast('오픈 소식은 이곳에서 가장 먼저 알려드릴게요')">확인</button>`;
+    const fortune = question
+        ? `<button class="btn-primary" onclick="closeConsult(); startFortune(state.shaman, 'today')">그동안 ${s.name}의 무료 운세 보기</button>`
+        : '';
+    document.getElementById('consultAction').innerHTML = fortune + kakao;
+    document.getElementById('consultSheet').classList.add('active');
+}
+function closeConsult() { document.getElementById('consultSheet').classList.remove('active'); }
+function openDrawer() { document.getElementById('drawerOverlay').classList.add('active'); }
+function closeDrawer() { document.getElementById('drawerOverlay').classList.remove('active'); }
+
+function renderDrawerMenu() {
+    document.getElementById('drawerMenu').innerHTML = DRAWER_MENU.map((g, gi) => `
+        <button class="menu-group-header" onclick="toggleMenu(${gi}, this)">
+            <span><span class="dot-bullet">•</span>${g.title}</span><span class="arrow-indicator">›</span>
+        </button>
+        <div class="menu-sub-items" id="drawerSub${gi}">
+            ${g.items.map((t, ti) => `<button class="menu-sub-link" onclick="drawerMenuClick(${gi}, ${ti})">${t}</button>`).join('')}
+        </div>`).join('');
+}
+function toggleMenu(gi, el) {
+    const open = document.getElementById('drawerSub' + gi).classList.toggle('open');
+    el.classList.toggle('open', open);
+}
+function drawerMenuClick(gi, ti) {
+    const g = DRAWER_MENU[gi];
+    const s = (g.shaman && SHAMANS.find(x => x.id === g.shaman)) || state.shaman;
+    closeDrawer();
+    openQuestion(s, `${g.items[ti]}에 대해 알고 싶어요.`);
+}
+
+/* 이야기 노트 */
+function openStories() {
+    closeDrawer();
+    document.getElementById('storyList').innerHTML = SHAMANS.map((s, i) => `
+        <button class="story-item" onclick="closeStories(); openProfile(SHAMANS[${i}])">
+            <div class="story-tag">#${s.role} · ${s.name}</div>
+            <div class="story-title">${STORIES[s.id].title}</div>
+            <div class="story-desc">${STORIES[s.id].desc}</div>
+        </button>`).join('');
+    document.getElementById('storyModal').classList.add('active');
+}
+function closeStories() { document.getElementById('storyModal').classList.remove('active'); }
+
+/* 첫 방문 환영 팝업 (24시간 숨기기) */
+const WELCOME_KEY = 'yonghan_hide_welcome_until';
+function checkWelcome() {
+    let until = 0;
+    try { until = parseInt(localStorage.getItem(WELCOME_KEY), 10) || 0; } catch (e) {}
+    if (Date.now() >= until) document.getElementById('welcomePopup').classList.add('active');
+}
+function closeWelcome() { document.getElementById('welcomePopup').classList.remove('active'); }
+function dismissWelcome24h() {
+    try { localStorage.setItem(WELCOME_KEY, String(Date.now() + 24 * 60 * 60 * 1000)); } catch (e) {}
+    closeWelcome();
+}
+
+const POLICY = {
+    terms: {
+        title: '이용 안내',
+        body: `
+            <p>무당의 용한 이야기는 생년월일을 바탕으로 운세를 재미있게 풀어드리는 서비스예요.</p>
+            <h4>꼭 알아주세요</h4>
+            <ul>
+                <li>모든 운세는 <b>재미와 참고</b>를 위한 콘텐츠예요.</li>
+                <li>건강·의료, 법률, 투자·금융 등 중요한 결정을 대신하지 않아요. 이런 일은 꼭 전문가와 상의해 주세요.</li>
+                <li>사이트의 만신(설령아씨, 만산월, 한성도령, 주판만신, 안선생)은 이야기 속 캐릭터예요.</li>
+                <li>같은 정보를 넣으면 같은 날에는 같은 결과가 나와요. 운세는 매일 바뀌어요.</li>
+            </ul>
+            <h4>준비 중인 서비스</h4>
+            <p>정통 사주, 궁합, 선생님 1:1 상담은 준비 중이에요. 유료 서비스가 열리면 가격과 환불 기준을 미리 안내해 드릴게요.</p>`
+    },
+    privacy: {
+        title: '개인정보 안내',
+        body: `
+            <h4>수집하는 정보</h4>
+            <p>현재 무료 운세는 <b>회원가입 없이</b> 이용할 수 있으며, 입력한 생년월일·태어난 시간·이름(선택)을 <b>서버로 보내거나 저장하지 않아요.</b> 모든 계산은 이 기기 안에서 이루어져요.</p>
+            <h4>이 기기에 저장 (선택)</h4>
+            <p>'이 기기에 내 정보 기억하기'를 켠 경우에만 이 브라우저에 저장돼요. 아래 버튼으로 언제든 지울 수 있어요.</p>
+            <button class="btn-ghost" style="margin-top:12px;" onclick="clearProfile(); closePolicy();">이 기기에 저장된 내 정보 지우기</button>
+            <h4>앞으로</h4>
+            <p>회원가입·상담 예약 등 정보를 서버에 저장하는 기능이 생기면, 정식 개인정보처리방침을 먼저 공개하고 동의를 받을게요.</p>`
+    }
+};
+function openPolicy(type) {
+    closeDrawer();
+    document.getElementById('policyTitle').textContent = POLICY[type].title;
+    document.getElementById('policyBody').innerHTML = POLICY[type].body;
+    document.getElementById('policyModal').classList.add('active');
+}
+function closePolicy() { document.getElementById('policyModal').classList.remove('active'); }
+
+/* =========================================================
+   12. 시작
+   ========================================================= */
+history.replaceState({ view: null }, '');
+state.profile = loadProfile();
+renderCategories();
+renderSlider();
+renderQuickMenu();
+renderShamanList();
+renderDrawerMenu();
+checkWelcome();
+</script>
+</body>
+</html>
